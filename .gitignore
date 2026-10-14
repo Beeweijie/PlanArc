@@ -1,0 +1,43 @@
+.venv/
+__pycache__/
+*.py[cod]
+.rollback-backups/
+
+# Local archives and personal work
+/backups/
+/local/
+/.vscode/
+/.idea/
+
+# Python tooling output
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+*.egg-info/
+
+# Frontend dependencies and build output
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+
+# Local environment configuration and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Generated data and reports
+/exports/
+/artifacts/
+*.log
+*.sqlite
+*.sqlite3
+
+# Operating system files
+.DS_Store
+Thumbs.db
