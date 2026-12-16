@@ -1,8 +1,8 @@
 <table>
   <thead>
     <tr>
-      <th align="left" width="210">Variable</th>
-      <th align="left" width="620">Value</th>
+      <th align="left" width="210">Resource</th>
+      <th align="left" width="620">Link</th>
     </tr>
   </thead>
   <tbody>
@@ -13,7 +13,6 @@
     <tr>
       <td><h3>YouTube</h3></td>
       <td><h3><a href="https://youtu.be/oCuzV38lZUg">PlanArc Product Demo</a></h3>
-        Watch a 58-second walkthrough of AI meeting analysis, financial data entry and side-by-side plan comparisons.
         <a href="https://github.com/Beeweijie/PlanArc/raw/refs/heads/main/docs/demos/PlanArc-Product-Demo.mp4">Download the MP4 (1080p)</a>
       </td>
     </tr>
