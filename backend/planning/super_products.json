@@ -1,0 +1,226 @@
+{
+  "version": "2026-12-13",
+  "ranked": "2026-09-30",
+  "rankingUrl": "https://www.apra.gov.au/news-and-publications/quarterly-fund-level-statistics",
+  "funds": [
+    {
+      "id": "aus",
+      "name": "AustralianSuper",
+      "product": "Choice Income",
+      "investments": 456499.2,
+      "cashFee": 0.05,
+      "cashUrl": "https://www.australiansuper.com/-/media/australian-super/files/tools-and-advice/forms%20and%20fact%20sheets/retirement/product%20disclosure%20statements/pds-choice-income.pdf#page=42",
+      "options": [
+        {
+          "name": "Balanced",
+          "fee": 0.53,
+          "risk": 5,
+          "years": 10,
+          "url": "https://www.australiansuper.com/-/media/australian-super/files/tools-and-advice/forms%20and%20fact%20sheets/retirement/product%20disclosure%20statements/pds-choice-income.pdf#page=16",
+          "assets": {
+            "Australian shares": 24,
+            "International shares": 30.5,
+            "Property & infrastructure": 18,
+            "Fixed interest": 14,
+            "Private equity": 5.5,
+            "Credit": 4,
+            "Cash": 4
+          }
+        },
+        {
+          "name": "Indexed Diversified",
+          "fee": 0.07,
+          "risk": 6,
+          "years": 10,
+          "url": "https://www.australiansuper.com/-/media/australian-super/files/tools-and-advice/forms%20and%20fact%20sheets/retirement/product%20disclosure%20statements/pds-choice-income.pdf#page=17",
+          "assets": {
+            "Australian shares": 31.5,
+            "International shares": 38.5,
+            "Fixed interest": 25,
+            "Cash": 5
+          }
+        }
+      ],
+      "allocationUrl": "https://www.australiansuper.com/-/media/australian-super/files/tools-and-advice/forms%20and%20fact%20sheets/retirement/product%20disclosure%20statements/pds-choice-income.pdf#page=16"
+    },
+    {
+      "id": "art",
+      "name": "Australian Retirement Trust",
+      "product": "Retirement Income Account",
+      "investments": 384694,
+      "cashFee": 0.07,
+      "cashUrl": "https://www.australianretirementtrust.com.au/investments/cash",
+      "options": [
+        {
+          "name": "Balanced",
+          "fee": 0.53,
+          "risk": 5,
+          "years": 5,
+          "url": "https://www.australianretirementtrust.com.au/investments/balanced",
+          "assets": {
+            "Australian shares": 25,
+            "International shares": 26.75,
+            "Unlisted & alternatives": 32,
+            "Fixed income": 15.25,
+            "Cash": 1
+          }
+        },
+        {
+          "name": "Conservative-Balanced",
+          "fee": 0.51,
+          "risk": 4,
+          "years": 5,
+          "url": "https://www.australianretirementtrust.com.au/investments/conservative-balanced",
+          "assets": {
+            "Australian shares": 17.25,
+            "International shares": 18.25,
+            "Unlisted & alternatives": 30,
+            "Fixed income": 33.5,
+            "Cash": 1
+          }
+        },
+        {
+          "name": "Balanced Index",
+          "fee": 0.09,
+          "risk": 6,
+          "years": 5,
+          "url": "https://www.australianretirementtrust.com.au/investments/balanced-index",
+          "assets": {
+            "Australian shares": 32,
+            "International shares": 43,
+            "Fixed income": 25
+          }
+        }
+      ],
+      "allocationUrl": "https://www.australianretirementtrust.com.au/investments/compare-options/compare-asset-allocation"
+    },
+    {
+      "id": "aware",
+      "name": "Aware Super",
+      "product": "Retirement Income",
+      "investments": 255712.7,
+      "cashFee": 0.03,
+      "cashUrl": "https://aware.com.au/member/what-we-offer/investments/investment-options/cash",
+      "options": [
+        {
+          "name": "Balanced",
+          "fee": 0.46,
+          "risk": 5,
+          "years": 7,
+          "url": "https://aware.com.au/member/what-we-offer/investments/investment-options/balanced",
+          "assets": {
+            "Australian shares": 24.5,
+            "International shares": 30.5,
+            "Private equity": 5,
+            "Infrastructure": 10.9,
+            "Property": 6.5,
+            "Growth alternatives": 1,
+            "Credit income": 4.9,
+            "Fixed income": 10,
+            "Cash": 6.7
+          }
+        },
+        {
+          "name": "Conservative Balanced",
+          "fee": 0.49,
+          "risk": 4,
+          "years": 5,
+          "url": "https://aware.com.au/member/what-we-offer/investments/investment-options/conservative-balanced",
+          "assets": {
+            "Australian shares": 17.5,
+            "International shares": 22,
+            "Private equity": 4,
+            "Infrastructure": 9.4,
+            "Property": 7.5,
+            "Defensive alternatives": 4,
+            "Credit income": 6.9,
+            "Fixed income": 21,
+            "Cash": 7.7
+          }
+        }
+      ],
+      "allocationUrl": "https://aware.com.au/member/what-we-offer/investments/investment-options/balanced"
+    },
+    {
+      "id": "uni",
+      "name": "UniSuper",
+      "product": "Flexi Pension · Retirement Phase",
+      "investments": 179101.6,
+      "cashFee": 0.06,
+      "cashUrl": "https://www.unisuper.com.au/investments/our-investment-options/cash",
+      "options": [
+        {
+          "name": "Balanced",
+          "fee": 0.38,
+          "risk": 6,
+          "years": 10,
+          "url": "https://www.unisuper.com.au/investments/our-investment-options/balanced",
+          "assets": {
+            "Australian shares": 27,
+            "International shares": 35,
+            "Cash & fixed interest": 23,
+            "Infrastructure & private equity": 11,
+            "Property": 4
+          }
+        },
+        {
+          "name": "Conservative Balanced",
+          "fee": 0.39,
+          "risk": 5,
+          "years": 6,
+          "url": "https://www.unisuper.com.au/investments/our-investment-options/conservative-balanced",
+          "assets": {
+            "Australian shares": 19,
+            "International shares": 25,
+            "Cash & fixed interest": 44,
+            "Infrastructure & private equity": 7,
+            "Property": 5
+          }
+        }
+      ],
+      "allocationUrl": "https://www.unisuper.com.au/investments/our-investment-options/balanced"
+    },
+    {
+      "id": "host",
+      "name": "Hostplus",
+      "product": "Pension",
+      "investments": 168253,
+      "cashFee": 0.01,
+      "cashUrl": "https://hostplus.com.au/members/our-products-and-services/super/fees-charges",
+      "options": [
+        {
+          "name": "Balanced",
+          "fee": 0.92,
+          "risk": 5,
+          "years": 5,
+          "url": "https://hostplus.com.au/members/retirement/retirement-accounts/retirement-investment-options/diversified/balanced",
+          "assets": {
+            "Australian shares": 21,
+            "International shares": 30,
+            "Property": 8,
+            "Infrastructure": 11,
+            "Private equity": 10,
+            "Credit": 7,
+            "Alternatives": 4,
+            "Bonds": 5,
+            "Cash": 4
+          }
+        },
+        {
+          "name": "Indexed Balanced",
+          "fee": 0.04,
+          "risk": 6,
+          "years": 5,
+          "url": "https://hostplus.com.au/members/retirement/retirement-accounts/retirement-investment-options/diversified/indexed-balanced",
+          "assets": {
+            "Australian shares": 30,
+            "International shares": 45,
+            "Bonds": 20,
+            "Cash": 5
+          }
+        }
+      ],
+      "allocationUrl": "https://hostplus.com.au/members/retirement/retirement-accounts/retirement-investment-options/diversified/balanced"
+    }
+  ]
+}

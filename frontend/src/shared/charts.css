@@ -1,0 +1,23 @@
+.data-plot { position:relative; min-width:0; font-variant-numeric:tabular-nums; }
+.data-plot svg { width:100%; display:block; cursor:crosshair; overflow:visible; touch-action:pan-y; }
+.data-plot svg text { fill:#526359; font-size:12px; }
+.plot-tip { position:absolute; pointer-events:none; z-index:3; translate:-50% 0; top:-8px;
+  padding:9px 12px; background:#192f29; color:white; width:208px; border-radius:6px;
+  font-size:12px; box-shadow:0 5px 14px #1429221f; }
+.plot-tip div { display:flex; justify-content:space-between; align-items:baseline; gap:10px; margin-top:4px; }
+.plot-tip div span { overflow-wrap:anywhere; }
+.plot-tip b { font-weight:600; }
+.data-key { display:flex; flex-wrap:wrap; color:#43564c; font-size:12px; gap:6px 18px; margin:12px 0 6px; }
+.data-key span { display:inline-flex; align-items:center; gap:6px; overflow-wrap:anywhere; }
+.data-key i,.funding-file dt i { flex:none; display:inline-block; background:currentColor; height:10px; width:10px; border-radius:2px; }
+.data-key i.solid,.data-key i.dash,.data-key i.dot { width:22px; height:0; border-radius:0; border-top:2px solid; background:none; }
+.data-key i.dash { border-top-style:dashed; }
+.data-key i.dot { border-top-style:dotted; }
+.data-key .hatch,.funding-file dt .hatch { background:repeating-linear-gradient(-45deg,#b04436 0 2px,#fbe0d9 2px 5px); border:1px solid #ca6c5c; }
+.plot-switch { display:flex; gap:0; flex-wrap:wrap; }
+.plot-switch button { padding:6px 12px; border:1px solid #cdd8d0; color:#41584b; background:white; font-size:13px; font-weight:550; margin-inline-start:-1px; }
+.plot-switch button:first-child { border-radius:6px 0 0 6px; margin:0; }
+.plot-switch button:last-child { border-radius:0 6px 6px 0; }
+.plot-switch button:hover { background:#eff5ef; }
+.plot-switch button[aria-pressed=true] { position:relative; background:var(--green); border-color:var(--green); color:white; }
+.data-plot + .plot-note,.plot-note { font-size:12px; color:#526359; margin:6px 0; }

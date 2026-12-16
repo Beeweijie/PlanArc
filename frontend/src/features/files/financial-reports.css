@@ -1,0 +1,83 @@
+.file-report {
+  padding: 18px 20px;
+}
+.forecast-reports {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: minmax(0, 1fr);
+}
+.monthly-flow-details {
+  margin-top: 14px;
+  font-size: 13px;
+}
+.monthly-flow-details summary {
+  cursor: pointer;
+  color: var(--green);
+  font-weight: 600;
+}
+.monthly-flow-details[open] summary {
+  margin-bottom: 12px;
+}
+.summary-heading,
+.summary-tools {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.summary-heading h2 {
+  font-size: 18px;
+  margin: 0;
+}
+.summary-heading span,
+.summary-tools span,
+.file-metric small {
+  color: #536158;
+  font-size: 12px;
+}
+.summary-period {
+  margin-left: auto;
+}
+.summary-period select {
+  font: inherit;
+  font-size: 12px;
+  color: var(--ink);
+  background: white;
+  border: 1px solid #bdc9bd;
+  border-radius: 5px;
+  padding: 4px 7px;
+}
+.file-metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(104px, 1fr));
+  gap: 12px;
+  margin: 10px 0 6px;
+}
+.file-metric {
+  min-width: 0;
+}
+.file-metric dt {
+  color: #4c5c50;
+  font-size: 13px;
+}
+.file-metric dd {
+  font-size: 20px;
+  margin: 3px 0 0;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.file-metric dd.metric-unknown {
+  font-weight: 500;
+  color: #5b675e;
+  font-size: 15px;
+}
+.summary-tools,
+.flow-notes h4 {
+  font-size: 12px;
+  margin-top: 9px;
+}
+.flow-notes h4 {
+  color: var(--ink);
+  margin-bottom: 5px;
+}

@@ -1,0 +1,185 @@
+.dialog.wide:has(.record-editor) {
+  width: min(900px, 94vw);
+  padding: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.dialog:has(.record-editor) > .dialog-head {
+  padding: 13px 22px;
+  margin: 0;
+  border-bottom: 1px solid var(--line);
+}
+.dialog:has(.record-editor) .dialog-subtitle {
+  margin-left: auto;
+  color: #526156;
+  font-size: 13px;
+}
+.record-editor {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.record-editor-body {
+  padding: 18px 22px 24px;
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+  scroll-padding-block: 16px;
+}
+.record-editor-body h3 {
+  margin: 0 0 9px;
+  font-size: 17px;
+}
+.record-editor-hint {
+  margin: 0 0 14px;
+  color: #526156;
+  font-size: 12px;
+}
+.record-editor-body > hr {
+  border: 0;
+  border-top: 1px solid #afc0b2;
+  margin: 20px 0;
+}
+.record-detail-group {
+  margin-top: 18px;
+}
+.record-detail-group > h4 {
+  margin: 0 0 12px;
+  color: var(--green);
+  font-size: 13px;
+}
+.record-editor .record-fields {
+  min-width: 0;
+  border: 0;
+  margin: 0;
+  padding: 0;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 17px;
+}
+.record-editor .dialog-actions {
+  flex: none;
+  margin: 0;
+  padding: 12px 22px;
+}
+.record-entry-value {
+  margin-right: auto;
+  font-variant-numeric: tabular-nums;
+  color: var(--green);
+  font-size: 13px;
+}
+.record-editor .error {
+  margin: 8px 20px;
+}
+.record-editor .field input[readonly] {
+  background: #f3f5f2;
+}
+/* Keep the browser's keyboard and calendar controls when entering a date. */
+@supports selector(input::-webkit-datetime-edit) {
+  .record-editor input[type="date"] {
+    position: relative;
+  }
+  .record-editor input[type="date"][value=""]:not(:focus)::before {
+    content: "Select date";
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    pointer-events: none;
+    color: #526156;
+  }
+  .record-editor input[type="date"][value=""]:not(:focus)::-webkit-datetime-edit {
+    visibility: hidden;
+  }
+}
+.record-editor-body .field :disabled {
+  background: #f4f6f3;
+  color: #35493e;
+  opacity: 1;
+  cursor: default;
+}
+.record-editor-body .field small,
+.record-editor-hint,
+.asset-reason {
+  overflow-wrap: anywhere;
+}
+.record-editor-body .field:not(:has([data-pending])) small {
+  color: #526156;
+}
+.asset-override {
+  background: #f4f8f3;
+  border-bottom: 1px solid var(--line);
+  padding: 10px 22px 12px;
+  flex: none;
+  color: #395444;
+  font-size: 13px;
+  max-height: 34dvh;
+  overflow: auto;
+}
+.asset-override-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.asset-override-head > div {
+  margin-right: auto;
+  overflow-wrap: anywhere;
+}
+.asset-override-head button {
+  flex: none;
+}
+.asset-override p,
+.asset-override .field {
+  margin: 10px 0 0;
+}
+.investment-account small.asset-state,
+.module-record-table small.asset-state,
+.cmp-record small.asset-state {
+  color: #245637;
+  font-weight: 600;
+}
+.cmp-record small.asset-reason {
+  white-space: normal;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.record-editor [data-pending="true"] {
+  background: #fff4f2;
+  border-color: #c18d83;
+}
+.record-editor .field:has([data-pending="true"]) small {
+  color: #8a493c;
+}
+.record-repeat {
+  grid-column: 1 / -1;
+}
+.record-repeat-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding-block: 10px;
+  border-top: 1px solid var(--line);
+}
+.record-repeat-head h4 {
+  font-size: 14px;
+  margin: 0;
+}
+.record-repeat .back-link {
+  margin: 0;
+}
+.record-repeat-row {
+  margin: 0 0 12px;
+  border: 1px solid var(--line);
+  padding: 12px;
+  min-width: 0;
+}
+.record-repeat-row legend {
+  padding: 0 5px;
+  font-size: 12px;
+  text-transform: capitalize;
+}
+.record-repeat-row > button {
+  margin-top: 12px !important;
+}

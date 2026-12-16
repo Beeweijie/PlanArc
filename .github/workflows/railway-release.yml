@@ -1,0 +1,52 @@
+name: Deploy PlanArc demo
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    if: github.event.release.prerelease == false && github.event.release.draft == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    concurrency:
+      group: planarc-railway
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "22"
+          package-manager-cache: false
+      - name: Check the tagged code
+        run: |
+          python -m pip install -r requirements.txt
+          npm ci --prefix frontend
+          python -m unittest discover -s tests
+          node --test frontend/tests/*.test.js
+          npm --prefix frontend run lint
+      - name: Build only the fictional demo
+        env:
+          RELEASE_ID: ${{ github.event.release.id }}
+        run: |
+          python -m preview.package --railway "$RUNNER_TEMP/planarc"
+          python tests/check_railway_bundle.py "$RUNNER_TEMP/planarc"
+      - name: Install Railway CLI
+        run: npm install --global @railway/cli@5.89.4
+      - name: Deploy and wait for Railway
+        working-directory: ${{ runner.temp }}/planarc
+        env:
+          RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
+          RAILWAY_SERVICE: ${{ vars.RAILWAY_SERVICE || 'planarc' }}
+        run: |
+          test -n "$RAILWAY_TOKEN" || { echo "::error::Set RAILWAY_TOKEN in GitHub Actions secrets"; exit 1; }
+          railway up --service "$RAILWAY_SERVICE"

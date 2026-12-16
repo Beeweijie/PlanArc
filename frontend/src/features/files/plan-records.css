@@ -1,0 +1,274 @@
+.module-title p,
+.module-type-filter,
+.module-help,
+.module-empty p {
+  color: #536158;
+  font-size: 13px;
+}
+.file-module-toolbar,
+.module-title,
+.module-subtotal {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+.file-module-toolbar {
+  margin: 0 0 12px;
+  flex-wrap: wrap;
+}
+.file-domain-switch {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 2px;
+  padding: 3px;
+  background: #eff2ed;
+  border: 1px solid #dce2da;
+  border-radius: 8px;
+}
+.file-domain-switch button {
+  padding: 7px 11px;
+  border-radius: 5px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #506057;
+}
+.file-domain-switch button[aria-pressed="true"] {
+  background: #28523d;
+  color: white;
+}
+.file-domain-switch button:hover:not([aria-pressed="true"]),
+.file-module-rail button:hover:not([aria-current]) {
+  background: #e4eae2;
+  color: #213f2c;
+}
+.file-module-layout {
+  display: grid;
+  grid-template-columns: clamp(166px, 18%, 194px) minmax(0, 1fr);
+  overflow: hidden;
+}
+.file-module-rail {
+  padding: 10px 8px;
+  background: #f7f9f5;
+  border-right: 1px solid var(--line);
+}
+.rail-title {
+  margin: 2px 10px 8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #536459;
+}
+.file-module-rail > button:first-of-type {
+  margin-bottom: 5px;
+}
+.other-record-types {
+  border-top: 1px solid var(--line);
+  margin-top: 8px;
+  padding-top: 5px;
+}
+.file-module-rail button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 11px;
+  min-height: 35px;
+  text-align: left;
+  font-size: 13px;
+  color: #415047;
+  border-radius: 5px;
+}
+.file-module-rail button[aria-current] {
+  background: #e0ebdf;
+  color: #244d35;
+  font-weight: 650;
+}
+.file-module-rail small {
+  font-size: 12px;
+  color: #536459;
+  font-variant-numeric: tabular-nums;
+}
+.file-module-detail {
+  min-width: 0;
+  align-self: start;
+  padding: 21px 22px;
+}
+.file-module-detail h2,
+.file-module-detail h3,
+.module-title p {
+  margin: 0;
+}
+.module-title {
+  margin-bottom: 18px;
+}
+.module-title h2 {
+  font-size: 21px;
+  line-height: 1.2;
+}
+.module-title p {
+  margin-top: 5px;
+}
+.module-type-filter {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 16px;
+  font-weight: 550;
+}
+.module-type-filter select {
+  background-color: white;
+  color: var(--ink);
+  border: 1px solid #c7d2c7;
+  border-radius: 5px;
+  font: inherit;
+  padding: 5px;
+}
+.file-module-detail .module-record-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.file-module-detail .module-record-table :is(th, td) {
+  padding: 10px 8px;
+  text-align: left;
+  font-size: 13px;
+}
+.file-module-detail .module-record-table th {
+  color: #4c5c50;
+  font-weight: 550;
+  font-size: 12px;
+}
+.file-module-detail .module-record-table td {
+  color: var(--ink);
+  cursor: default;
+  font-variant-numeric: tabular-nums;
+}
+.file-module-detail .module-record-table :is(td, th):last-child,
+.file-module-detail .cash-records :is(td, th):nth-last-child(-n + 3) {
+  text-align: right;
+}
+.module-record-table .text-name {
+  color: #244d35;
+  text-align: left;
+}
+.module-record-table .text-name:hover {
+  text-decoration: underline;
+}
+.module-record-table .record-fund-link {
+  display: block;
+  margin-top: 5px;
+  padding: 0;
+  color: #345e47;
+  font-size: 12px;
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.module-record-table small {
+  display: block;
+  color: #58665d;
+  font-size: 12px;
+  margin-top: 3px;
+}
+.module-subtotal {
+  font-weight: 600;
+  color: #2d4a37;
+  padding: 12px 8px;
+  border-bottom: 1px solid var(--line);
+  font-variant-numeric: tabular-nums;
+}
+.module-empty {
+  padding: 24px 18px;
+  background: #f8faf7;
+  border: 1px dashed #cbd6cb;
+  border-radius: 8px;
+}
+.module-empty > svg {
+  color: #42694e;
+  margin-bottom: 8px;
+}
+.module-empty h3 {
+  font-size: 16px;
+}
+.module-empty p {
+  margin: 6px 0 12px;
+}
+.module-help {
+  margin: 12px 0 0;
+}
+.account-values-caption,
+.investment-account small,
+.reconciliation-status {
+  color: #536257;
+  font-size: 12px;
+}
+.account-values-caption {
+  margin: 0 0 8px;
+}
+.investment-account {
+  border-top: 1px solid var(--line);
+  padding: 16px 0 20px;
+}
+.investment-account header,
+.linked-holdings li,
+.account-holding-actions,
+.account-link-form {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.investment-account header,
+.linked-holdings li {
+  justify-content: space-between;
+}
+.investment-account small {
+  display: block;
+  margin-top: 3px;
+}
+.reconciliation-values {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 10px;
+  margin: 15px 0 0;
+  padding: 13px;
+  background: #f3f6f1;
+}
+.reconciliation-values dt {
+  font-size: 12px;
+  color: #46574a;
+}
+.reconciliation-values dd {
+  font-size: 17px;
+  font-weight: 600;
+  margin: 4px 0 0;
+  font-variant-numeric: tabular-nums;
+}
+.reconciliation-status {
+  margin: 8px 0 14px;
+}
+.reconciliation-status.discrepancy {
+  color: #914332;
+}
+.linked-holdings {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 12px;
+}
+.linked-holdings li {
+  border-bottom: 1px solid var(--line);
+  padding: 9px 0;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.account-link-form {
+  flex-wrap: wrap;
+  align-items: end;
+  margin: 12px 0 0;
+}
+.file-module-layout :focus-visible,
+.file-domain-switch :focus-visible {
+  outline: 2px solid #37724f;
+  outline-offset: 1px;
+}

@@ -1,0 +1,82 @@
+.dialog.profile-dialog {
+  width: min(100%, 840px);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 0;
+  --gutter: 28px;
+  --secondary: #536359;
+  caret-color: var(--green);
+}
+.profile-dialog .dialog-head {
+  padding: 18px var(--gutter);
+  margin: 0;
+  border-bottom: 1px solid var(--line);
+}
+.profile-dialog form {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.profile-scroll {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scroll-padding: 48px 0;
+  scrollbar-color: #9caf9f var(--canvas);
+  padding: 0 var(--gutter);
+}
+.profile-scroll section { padding: 20px 0 24px; }
+.profile-scroll section + section { border-top: 1px solid var(--line); }
+.profile-dialog h3 {
+  margin: 0 0 14px;
+  color: var(--green);
+  font-size: 16px;
+  font-weight: 670;
+}
+.profile-section-head {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  margin-bottom: 14px;
+  gap: 4px 12px;
+  font-size: 13px;
+  color: var(--secondary);
+}
+.profile-section-head h3 { margin: 0; }
+.profile-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px 18px;
+}
+.profile-identity { grid-template-columns: minmax(110px, 0.6fr) repeat(3, minmax(0, 1fr)); margin-bottom: 14px; }
+.profile-pairs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.profile-choice { display: grid; align-content: start; gap: 10px; min-width: 0; }
+.profile-grid .field span { font-size: 13px; }
+.profile-grid .field small, .profile-note { font-size: 12px; color: var(--secondary); line-height: 1.5; }
+.profile-grid .field input, .profile-grid .field select { height: 40px; }
+.profile-grid .field input:hover, .profile-grid .field select:hover, .profile-grid textarea:hover { border-color: #839888; }
+.profile-birth { position: relative; min-width: 0; }
+.profile-birth output { position: absolute; top: 0; right: 0; color: var(--green); font-size: 13px; font-weight: 650; }
+.profile-note { margin: 12px 0 0; overflow-wrap: anywhere; }
+.profile-address { margin: 0; padding: 0; border: 0; min-width: 0; }
+.profile-address legend { padding: 0; margin-bottom: 12px; font-weight: 600; }
+.postal-match { display: flex; align-items: center; gap: 10px; margin-top: 14px; min-height: 32px; cursor: pointer; }
+.postal-match input { accent-color: var(--green); width: 17px; height: 17px; margin: 0; flex: none; }
+.postal-match + fieldset { margin-top: 16px; }
+.profile-dialog .dialog-actions { margin: 0; padding: 16px var(--gutter); }
+.profile-dialog .error { margin: 8px var(--gutter); }
+.profile-load { padding: 24px var(--gutter); }
+@media (max-width: 740px) {
+  .dialog.profile-dialog { --gutter: 20px; }
+  .profile-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 540px) {
+  .scrim:has(.profile-dialog) { padding: 0; }
+  .dialog.profile-dialog { width: 100%; max-height: 100dvh; height: 100dvh; border-radius: 0; border: 0; }
+  .profile-dialog .dialog-head { padding-block: 12px; }
+  .profile-grid { grid-template-columns: minmax(0, 1fr); }
+  .profile-identity { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 12px; }
+  .profile-grid .field :is(input, select, textarea) { font-size: 16px; }
+  .profile-dialog .dialog-actions { padding-block: 12px max(12px, env(safe-area-inset-bottom)); }
+}

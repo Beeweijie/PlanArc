@@ -1,0 +1,14 @@
+# Local workspaces, previous releases and personal settings stay on this computer.
+.local/
+docs/history/
+.git/
+.idea/
+.venv/
+node_modules/
+**/node_modules/
+**/__pycache__/
+*.pyc
+*.sqlite*
+*.db
+*.log
+.env*

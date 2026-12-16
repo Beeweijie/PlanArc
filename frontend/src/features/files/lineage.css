@@ -1,0 +1,29 @@
+.file-views { display: inline-flex; padding: 3px; background: #edf1ec; border-radius: 8px; margin: 0; }
+.file-views button { padding: 5px 12px; border: 0; background: transparent; color: #415448; font: inherit; font-weight: 600; font-size: 13px; cursor: pointer; border-radius: 5px; }
+.file-views [aria-pressed=true] { color: #214e37; background: white; box-shadow: 0 1px 3px #29453725; }
+.case-file-toggle { margin-left: auto; white-space: nowrap; }
+.meeting-files { display: grid; gap: 6px; margin: 12px 0; }
+.meeting-files button { justify-self: start; text-align: left; overflow-wrap: anywhere; }
+.source-note { grid-column: 1 / -1; color: #395641; font-size: 13px; overflow-wrap: anywhere; }
+.file-newer, .plan-context .file-newer { color: #845017; font-weight: 600; }
+.plan-context > div:first-child { flex: 1 1 280px; overflow-wrap: anywhere; }
+.plan-context .actions { flex-shrink: 0; }
+.plan-context p:last-child { margin-bottom: 0; }
+.strategy-changes summary, .file-history summary { font-weight: 600; cursor: pointer; font-size: 14px; }
+.change-list { font-size: 13px; }
+.change-list > div { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px 14px; padding-top: 7px; overflow-wrap: anywhere; }
+.change-list b { font-variant-numeric: tabular-nums; font-weight: 600; }
+.file-history { padding: 15px 0; border-bottom: 1px solid #d9e3da; }
+.file-history p { margin: 6px 0; font-size: 13px; color: #526257; }
+.file-history .change-list { padding: 4px 12px 10px; background: #f2f6f1; border-radius: 6px; }
+.budget-editor > .field + .field { margin-top: 14px; }
+.advice-figure .draw-note { margin: 10px 0; color: #264d36; font-weight: 600; }
+.baseline-review { margin-top: 16px; max-height: 45vh; overflow: auto; font-size: 13px; font-variant-numeric: tabular-nums; }
+.baseline-review > * { display: grid; grid-template-columns: minmax(180px,1.6fr) repeat(3,1fr); gap: 12px; padding: 12px; border-bottom: 1px solid #d9e3da; align-items: center; overflow-wrap: anywhere; }
+.baseline-head { position: sticky; top: 0; background: #edf2ec; font-weight: 650; }
+.baseline-review label { cursor: pointer; }
+.baseline-review label:hover { background: #f5f8f4; }
+.baseline-review label > span:first-child { display: flex; gap: 9px; align-items: center; }
+.baseline-review input { width: 16px; height: 16px; margin: 0; flex: none; accent-color: var(--green); }
+.baseline-review small { display: block; color: #845017; font-size: 12px; }
+.baseline-review label:has(:checked) > span:last-child, .baseline-review label:not(:has(:checked)) > span:nth-child(3) { font-weight: 700; color: #235235; }

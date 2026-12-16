@@ -1,0 +1,37 @@
+.ma-layout { min-width:0; }
+.ma-layout .mw-title { margin-bottom:7px; }
+.ma-layout .mw-title h2,.ma-layout h2 { font-size:16px; }
+.ma-layout .mw-note { padding-block:16px; }
+.ma-layout .mw-note:first-child { padding-top:0; }
+.ma-layout .mw-note:last-child { padding-bottom:0; }
+.ma-layout .mw-question { margin-block:5px; }
+.ma-layout .mw-fact { padding:11px 0; }
+.ma-layout .mw-title + .mw-fact { border-top:0; }
+.ma-layout .mw-field { margin-bottom:12px; }
+.ma-layout .mw-note textarea { min-height:42px; }
+.ma-point { padding-block:7px; }
+.ma-point+.ma-point { border-top:1px solid var(--line); }
+.ma-line { display:flex; gap:10px; align-items:flex-start; }
+.ma-layout .ma-line textarea {
+  flex:1; display:block; min-width:0; width:100%; min-height:30px; max-height:32vh; field-sizing:content;
+  resize:vertical; margin:-2px 0 0 -6px; padding:3px 5px; border:1px solid transparent;
+  border-radius:5px; color:var(--ink); background:transparent; font:inherit; line-height:1.55;
+}
+.ma-layout .ma-line textarea:hover { background:var(--rail); }
+.ma-layout .ma-line textarea:focus { background:white; outline:2px solid var(--accent); }
+.ma-line .mw-cite { padding:5px 0; }
+.ma-remove { padding:5px; color:#55685b; border-radius:5px; }
+.ma-remove:hover,.ma-remove:focus-visible { background:#f6ece7; color:#8b3323; }
+.ma-sources { display:flex; align-items:center; flex-wrap:wrap; gap:3px; margin-top:5px; }
+.ma-sources small { margin-right:6px; }
+.ma-sources .link { min-width:25px; padding:3px 5px; justify-content:center; font-size:13px; text-decoration:underline; text-underline-offset:3px; }
+.ma-sources .link:hover { background:var(--rail); }
+.ma-layout .ma-line textarea,.ma-layout .mw-note textarea { resize:none; }
+.ma-keep { float:right; font-size:13px; }
+.ma-status { color:#274e39; background:#edf5ed; padding:11px 15px; margin:0 0 14px; border-radius:7px; }
+.ma-spend { margin:4px 0; text-align:left; font-size:14px; line-height:1.5; font-variant-numeric:tabular-nums; }
+.ma-numbers { display:grid; gap:8px; grid-template-columns:repeat(2,minmax(0,1fr)); }
+.ma-numbers .mw-field { margin:6px 0; }
+.ma-plans { margin-top:12px; }
+.meeting-work .ma-adjusted { display:block; color:#75460e; margin-top:4px; }
+.ma-quote { white-space:pre-wrap; overflow-wrap:anywhere; line-height:1.6; }

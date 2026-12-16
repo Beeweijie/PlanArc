@@ -1,0 +1,101 @@
+.advice-overview { display:grid; gap:16px; margin:12px 0 30px; }
+.collection-panel,.advice-figure,.plan-context,.year-funding,.inline-budget,.overview-details { padding:18px 20px; }
+.advice-section-head,.plan-context,.goal-title-row,.outlook-pair { display:flex; justify-content:space-between; align-items:center; gap:14px; }
+.advice-section-head h2,.advice-figure h2,.plan-context h2,.advice-section-head h3 { margin:0 0 3px; font-size:17px; line-height:1.3; }
+.advice-section-head small,.advice-section-head>span,.plan-context p,.advice-figure>p,.funding-file small,.plan-assumptions p,.inline-budget small { color:#526257; font-size:13px; }
+.plan-context p,.advice-figure>p { margin:4px 0 12px; }
+.entry-types { display:flex; gap:6px; flex-wrap:wrap; margin-top:15px; }
+.entry-types button { display:inline-flex; align-items:center; gap:8px; padding:7px 9px; border:1px solid #cbd8cd; border-radius:5px; font-weight:550; color:#2e503b; }
+.entry-types button:hover { background:#eef4ed; }
+.entry-types svg:last-child { color:#536b59; }
+.actual-visuals,.plan-overview-grid { display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,1fr); gap:16px; align-items:start; }
+.actual-side,.spending-goals { display:grid; gap:9px; }
+.actual-side { gap:16px; }
+.funding-file dd { font-weight:600; font-variant-numeric:tabular-nums; }
+.collection-status .link { margin-right:14px; margin-bottom:4px; }
+.available-cash { display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; padding:10px 0 0; margin-top:6px; border-top:1px solid var(--line); font-size:13px; }
+.overview-details summary,.inline-budget summary { cursor:pointer; font-weight:630; color:var(--green); }
+.overview-details[open]>summary { margin-bottom:12px; }
+.plan-overview-grid { grid-template-columns:minmax(265px,.82fr) minmax(0,1.18fr); }
+.budget-editor,.goal-entry { min-width:0; margin:0; padding:0; border:0; }
+.budget-editor>legend { font-size:17px; font-weight:650; margin-bottom:12px; }
+.spending-goals { margin-top:13px; }
+.spending-goals>.link { justify-self:start; }
+.goal-entry,.meeting-editor .goal-entry { padding:10px 12px 13px; margin:2px 0; background:#f5f8f3; border:1px solid #d8e4d6; border-radius:6px; }
+.goal-entry legend { font-size:12px; font-weight:600; color:#35573c; padding:0 5px; }
+.goal-title-row { align-items:end; margin-bottom:8px; gap:6px; }
+.goal-title-row .field { flex:1; min-width:0; }
+.goal-numbers { display:grid; grid-template-columns:1.3fr 1fr 1fr; gap:8px; }
+.goal-numbers .field { min-width:0; }
+.budget-editor .field,.spending-goals .field { margin:0; }
+.goal-entry input { min-width:0; width:100%; }
+.plan-assumptions,.outlook-pair { margin-top:16px; padding-top:12px; border-top:1px solid var(--line); }
+.plan-assumptions h3 { font-size:14px; }
+.plan-assumptions ol { padding-left:22px; margin:6px 0; }
+.outlook-pair { justify-content:start; gap:26px; }
+.outlook-pair b,.outlook-pair small { display:block; }
+.year-funding { background:white; border:1px solid var(--line); border-radius:8px; }
+.year-funding label { display:flex; align-items:center; gap:6px; font-size:13px; white-space:nowrap; }
+.year-funding select { padding:5px; width:auto; }
+.funding-columns { display:grid; grid-template-columns:repeat(var(--columns),minmax(0,1fr)); gap:20px; margin-top:14px; }
+.funding-file { min-width:0; }
+.funding-file>strong { font-size:13px; }
+.year-total b { font-size:24px; font-weight:640; }
+.year-total small { margin-left:8px; }
+.funding-file dl { margin:0; }
+.funding-file dl>div { display:flex; justify-content:space-between; margin:3px 0; gap:8px; font-size:13px; }
+.funding-file dt i { display:inline-block; height:8px; width:8px; margin-right:6px; }
+.funding-file dd { margin:0; }
+.inline-budget-grid { display:flex; gap:10px; flex-wrap:wrap; }
+.inline-budget { flex:1 1 290px; min-width:0; border:1px solid #ccdbcd; background:#f8faf7; border-radius:6px; }
+.inline-budget summary small { margin-left:7px; font-weight:400; }
+.inline-budget[open] summary { margin-bottom:13px; }
+.inline-budget .actions,.plan-overview-grid .actions { margin-top:12px; }
+.ret-outlook .year-funding,.ret-outlook .inline-budget-grid { margin-top:12px; }
+.meeting-question { font-size:17px; color:#274f38; }
+.strategy-changes { padding:10px 16px; background:#edf3ec; border-left:3px solid #598062; }
+.strategy-changes h3,.strategy-changes p,.strategy-changes ul { font-size:13px; margin:3px 0; }
+.strategy-changes ul { padding-left:18px; }
+.year-draws { margin-top:8px; font-size:12px; color:var(--green); }
+.year-draws summary { cursor:pointer; }
+.year-funding .price-basis-input { flex-wrap:wrap; white-space:normal; margin-top:8px; }
+.price-basis-input input { width:95px; }
+.decision-summary header { border-bottom:2px solid var(--green); margin-bottom:16px; padding-bottom:8px; }
+.decision-summary h2 { margin:6px 0; font-size:26px; color:var(--green); }
+.decision-summary h3,.decision-review h3 { margin:14px 0 4px; font-size:15px; }
+.decision-summary p { margin:4px 0 10px; }
+.decision-summary table th,.decision-summary table td { text-align:left; white-space:normal; width:auto; color:var(--ink); }
+.decision-summary table th:last-child,.decision-summary table td:last-child { width:auto; text-align:left; color:var(--ink); }
+.decision-summary th small { display:block; font-weight:400; }
+.decision-summary table { width:100%; table-layout:fixed; margin:12px 0; }
+.decision-review { border-top:1px solid var(--line); padding-top:14px; }
+.decision-review>.btn { margin:0 8px 8px 0; }
+@media print {
+  body:has(.decision-summary) #root *:not(:has(.decision-summary)):not(.decision-summary):not(.decision-summary *) {display:none!important;}
+  body:has(.decision-summary),#root:has(.decision-summary),#root *:has(.decision-summary) { display:block!important;position:static!important;
+    width:auto!important;min-height:0!important;height:auto!important;max-height:none!important;margin:0!important;
+    padding:0!important;border:0!important;overflow:visible!important;box-shadow:none!important;background:white!important; }
+  .decision-summary { padding:12mm; color:#182b20; }
+  .decision-summary section,.decision-summary tr { break-inside:avoid; }
+}
+.budget-editor .field>small { color:#526257; }
+.ret-live-workbench { padding:0 14px 14px; }
+.ret-live-workbench:has(.inline-budget[open]) { display:grid; grid-template-columns:minmax(260px,.85fr) minmax(0,1.15fr); align-items:start; gap:12px; }
+.ret-live-workbench .year-funding { min-width:0; }
+.ret-live-workbench:has(.inline-budget[open]) .funding-columns { gap:12px; }
+.ret-live-workbench:has(.inline-budget[open]) .year-total small { display:block; margin:0; }
+.ret-live-workbench:has(.inline-budget[open]) .funding-file dl>div { gap:4px; font-size:12px; }
+.entry-types button>svg:last-child { display:none; }
+@media(max-width:1050px) {
+  .ret-live-workbench:has(.inline-budget[open]) { display:block; }
+}
+.meeting-goals,.meeting-goal-review { border-top:1px solid var(--line); padding-top:12px; margin:12px 0; }
+@media(max-width:1000px) {
+  .plan-overview-grid { grid-template-columns:minmax(240px,.9fr) minmax(0,1fr); }
+  .actual-visuals { grid-template-columns:1fr 1fr; }
+}
+@media(max-width:760px) {
+  .actual-visuals,.plan-overview-grid,.funding-columns { grid-template-columns:minmax(0,1fr); }
+  .plan-context,.advice-section-head { flex-wrap:wrap; }
+  .collection-panel,.advice-figure,.year-funding,.plan-context { padding:14px; }
+}

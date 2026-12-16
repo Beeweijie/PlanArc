@@ -1,0 +1,629 @@
+<!doctype html>
+<html lang="en-AU">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="icon" href="/planarc.svg" />
+    <title>PlanArc user manual · Adviser workspace</title>
+    <link rel="stylesheet" href="/src/guide.css" />
+  </head>
+  <body>
+    <header class="toolbar">
+      <nav class="wrap" aria-label="Manual tools">
+        <a class="brand" href="#sample"><img width="30" height="30" src="/planarc.svg" alt="">PlanArc <span>User manual</span></a>
+        <div class="search">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/></svg>
+          <input id="search" type="search" autocomplete="off" aria-label="Search the manual" placeholder="Search tasks, buttons or fields" aria-keyshortcuts="/" aria-controls="results">
+          <kbd>/</kbd>
+          <div id="results" hidden><p id="count" role="status"></p><div id="matches"></div></div>
+        </div>
+        <button id="print">Print manual</button>
+        <a class="return" href="/#workspace">Open workspace ↗</a>
+      </nav>
+    </header>
+    <div class="wrap manual">
+      <aside>
+        <nav id="contents" aria-label="Table of contents">
+          <p>Getting started</p>
+          <a href="#sample">5-minute quick start</a>
+          <a href="#workspace">Workspace basics</a>
+          <p>Client work</p>
+          <a href="#clients">Clients &amp; cases</a>
+          <a href="#meetings">Meetings &amp; transcripts</a>
+          <a href="#actual">Actuals &amp; records</a>
+          <a href="#movements">Cash movements</a>
+          <p>Planning</p>
+          <a href="#plans">Plans &amp; variations</a>
+          <a href="#retirement">Retirement spending</a>
+          <a href="#funding">Income &amp; funding</a>
+          <a href="#super">Super products</a>
+          <a href="#tax">Personal tax</a>
+          <p>Decisions &amp; review</p>
+          <a href="#compare">Compare files</a>
+          <a href="#decisions">Record a decision</a>
+          <a href="#review">Follow-ups &amp; reviews</a>
+          <p>Reference</p>
+          <a href="#problems">Troubleshooting</a>
+          <a href="#keys">Keyboard shortcuts</a>
+        </nav>
+      </aside>
+      <main>
+        <section id="sample" aria-labelledby="manual-title">
+          <div class="kicker">Financial adviser workspace · <span data-release>v0.1.0</span></div>
+          <h1 id="manual-title">PlanArc user manual</h1>
+          <p class="intro">Follow a fictional case through the highlighted screenshots, or use the contents to find a task.</p>
+          <div class="example">
+            <h2>5-minute quick start</h2>
+            <p>Jamie Parker plans to retire at 65. If Jamie spends <b>$10,000</b> a year on travel instead of <b>$6,000</b> for five years, how much sooner will the money run short?</p>
+            <nav id="steps" aria-label="Quick start steps">
+              <a href="#quick-meeting"><b>01</b> Meeting</a>
+              <a href="#quick-actual"><b>02</b> Actual</a>
+              <a href="#quick-plan"><b>03</b> Plan</a>
+              <a href="#quick-compare"><b>04</b> Compare</a>
+              <a href="#quick-decision"><b>05</b> Decision</a>
+            </nav>
+          </div>
+          <div class="task" id="quick-meeting">
+            <h3><span>01</span> Find the question in the transcript</h3>
+            <p class="path">Clients → Jamie Parker → Cases → Retirement travel → Meetings → Analysis</p>
+            <p>Open <b>Travel in the first five years</b> and read the <b>Meeting summary</b>. Under <b>Source turns</b>, choose <b>4</b> and <b>5</b> to check the two budgets Jamie asked to compare.</p>
+            <figure>
+              <div class="screen">
+                <img src="/manual/meeting.jpg" width="1006" height="574" alt="Meeting analysis links Jamie’s travel requests to transcript turns 4 and 5.">
+                <span aria-hidden="true" style="left:3%;top:36%;width:18.5%;height:7.4%"></span>
+              </div>
+              <figcaption><b>Source turns</b> · Use the numbers below the summary to find the client’s exact words.</figcaption>
+            </figure>
+          </div>
+          <div class="task" id="quick-actual">
+            <h3><span>02</span> Check the starting figures</h3>
+            <p class="path">Retirement travel → Financial files → Current retirement budget → Actual overview</p>
+            <p>Open the <b>Actual</b>, PlanArc’s record of what Jamie owns, owes, earns and spends on a given date. Check the date, <b>10 Dec 2026</b>, and the $240,000 Super balance. This example uses Super and the ETF to fund retirement.</p>
+            <figure>
+              <div class="screen">
+                <img src="/manual/actual.jpg" width="1006" height="528" alt="Actual overview for 10 December 2026 with $890,500 net worth, $32,500 available cash and a $240,000 Super balance.">
+                <span aria-hidden="true" style="left:1%;top:27.5%;width:98%;height:16%"></span>
+              </div>
+              <figcaption><b>Actual overview</b> · The two Plans start with the same balances. The investments row includes the $68,000 ETF.</figcaption>
+            </figure>
+          </div>
+          <div class="task" id="quick-plan">
+            <h3><span>03</span> Check when the extra spending stops</h3>
+            <p class="path">Financial files → Travel · $6,000 a year → Plan overview → Budget</p>
+            <p>In <b>Retirement spending</b>, read across the travel goal. The extra $6,000 starts in year 1 and lasts for 5 years. Add it to the $40,500 base budget to get $46,500. Select <b>Retirement year</b> 6 to check that the trips have ended.</p>
+            <figure>
+              <div class="screen">
+                <img src="/manual/plan.jpg" width="1006" height="463" alt="A $6,000 travel goal starts in year 1, lasts five years and ends before year 6.">
+                <span aria-hidden="true" style="left:4%;top:76%;width:34%;height:16.5%"></span>
+              </div>
+              <figcaption><b>Budget</b> · The first bar includes the trips. The second returns to the usual $40,500 from year 6.</figcaption>
+            </figure>
+          </div>
+          <div class="task" id="quick-compare">
+            <h3><span>04</span> See when the money first runs short</h3>
+            <p class="path">Retirement travel → Compare → Left file and Right file</p>
+            <p>Place the <b>$6,000</b> Plan on the left and the <b>$10,000</b> Plan on the right. Check that <b>Input differences</b> shows one change. Read <b>First shortfall</b> to see when income and withdrawals first fall short of spending.</p>
+            <figure>
+              <div class="screen">
+                <img src="/manual/compare.jpg" width="1006" height="401" alt="The only input difference is the travel amount. First shortfall moves from age 84 on the left to age 83 on the right.">
+                <span aria-hidden="true" style="left:20.5%;top:78%;width:20.5%;height:8.5%"></span>
+              </div>
+              <figcaption><b>First shortfall</b> · The larger budget brings the first gap forward by one year. Both options eventually run short.</figcaption>
+            </figure>
+          </div>
+          <div class="task" id="quick-decision">
+            <h3><span>05</span> Find the choice and the reason</h3>
+            <p class="path">Retirement travel → Decisions → Decision history</p>
+            <p>Read the saved note, then choose <b>View saved selection</b>. In the <a href="#print-summary">client summary</a>, check the two versions and the first-year budgets of $46,500 and $50,500. Both return to $40,500 in year 6.</p>
+            <figure>
+              <div class="screen">
+                <img src="/manual/decision.jpg" width="1006" height="477" alt="The completed travel case shows the reason, a checked follow-up and the saved selection in Decision history.">
+                <span aria-hidden="true" style="left:80%;top:68%;width:18%;height:9%"></span>
+              </div>
+              <figcaption><b>Decision history</b> · Jamie chose $6,000 a year. The saved reason also flags the need to review later spending.</figcaption>
+            </figure>
+          </div>
+          <p class="basis">The example uses AUD at 10 December 2026 prices, 27 years of retirement, 2.5% inflation and a 4% net return. Government payments from year 3 are an assumption. Personal tax is still pending.</p>
+          <p class="more">For a single expense, see <a href="#add-goal">Jamie’s car purchase in year 2</a>.</p>
+        </section>
+        <section id="workspace">
+          <h2>Workspace basics</h2>
+          <p>Start in <b>Workspace</b>. Choose <b>View clients</b> to find a person, or <b>Open client overview</b> to resume the active client. Check the client name in the sidebar before saving anything.</p>
+          <div class="task" id="where-am-i">
+            <h3>Find your place in a client file</h3>
+            <p>The sidebar shows the active client. The path across the top shows the page. A case title above five tabs means you’re working inside that case. Choose <b>All cases</b> to switch questions.</p>
+            <table>
+              <thead><tr><th>Use this item</th><th>For this purpose</th><th>Example</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Client</th><td>Keep one person’s profile and history together.</td><td>Jamie Parker</td></tr>
+                <tr><th scope="row">Case</th><td>Group the meetings, files and decisions for one question.</td><td>Replacing a car</td></tr>
+                <tr><th scope="row">Actual</th><td>Record balances and payments as at a date.</td><td>10 Dec 2026 position</td></tr>
+                <tr><th scope="row">Plan</th><td>Test an alternative using a separate copy of the figures.</td><td>Buy an $18,000 car in year two</td></tr>
+                <tr><th scope="row">Decision</th><td>Keep the versions, results and reason for a choice.</td><td>Choose the lower price</td></tr>
+              </tbody>
+            </table>
+            <figure>
+              <div class="screen">
+                <img src="/manual/cases.jpg" width="1006" height="490" alt="Cases page showing the Car replacement case, status filters and the Unassigned area.">
+                <span aria-hidden="true" style="left:87%;top:1.4%;width:12.5%;height:10.5%"></span>
+              </div>
+              <figcaption><b>Cases</b> · Open a case to see its meetings and financial files. New case starts a separate question.</figcaption>
+            </figure>
+          </div>
+          <div class="task" id="where-saved">
+            <h3>Know where your changes go</h3>
+            <p><b>Adviser workspace.</b> Records persist on the computer running PlanArc. In a form, use its save button. For case text that saves as you type, wait for <b>Saved</b>. A draft or a calculated preview alone does not update the saved file.</p>
+            <p><b>Interactive preview.</b> Use fictional information only. <span id="preview-reset">Tabs share one temporary database. Restarting the preview resets saved data.</span> A fresh browser session also clears temporary comparison drafts. The preview provides a sample clip and reviewed transcripts. Recording, uploads, transcription and external AI are disabled.</p>
+            <p><b>Offline manual.</b> The screenshots show fictional records. You can read both examples without opening PlanArc. To enter data or change a calculation, use the workspace.</p>
+          </div>
+        </section>
+        <section id="clients">
+          <h2>Clients &amp; cases</h2>
+          <div class="task" id="new-client">
+            <h3>Find or add a client</h3>
+            <p class="path">Sidebar → Clients → All clients</p>
+            <ol>
+              <li>Search by <b>Name</b>, <b>Phone number</b> or <b>Email address</b>. Combine fields to narrow a match. Select <b>Clear filters</b> before concluding that someone is missing.</li>
+              <li>Open an existing client by selecting their name. To correct their details, use <b>Edit</b> in the directory and choose <b>Save details</b>.</li>
+              <li>For a new person, select <b>Add client</b>. Enter the first name, then add the surname, birth date and contact details you have verified. Review the adviser and next review date. Select <b>Create client</b>.</li>
+            </ol>
+            <figure>
+              <div class="screen">
+                <img src="/manual/clients.jpg" width="1006" height="516" alt="Client directory with filters, Jamie Parker in Favourites and Add client in the upper right.">
+                <span aria-hidden="true" style="left:86.6%;top:4.8%;width:12.8%;height:10%"></span>
+              </div>
+              <figcaption><b>Clients</b> · Search the directory first. Use Add client if there is no matching record.</figcaption>
+            </figure>
+            <p class="check">Check the name and contact details in the directory. Select the star beside the name to add a shortcut to <b>Favourite clients</b>.</p>
+          </div>
+          <div class="task" id="new-case">
+            <h3>Start a case for a client question</h3>
+            <p class="path">Open the client → Cases → New case</p>
+            <ol>
+              <li>Choose <b>New case</b> or <b>Create first case</b>. Give <b>Case title</b> a specific name such as “Car replacement”.</li>
+              <li>Write the question in <b>Case summary</b>. For example, “How would a car purchase in retirement year two affect later spending?” Check the adviser and leave the status <b>In progress</b>.</li>
+              <li>Select <b>Create case</b>. Use <b>Overview</b> for the next action, <b>Meetings</b> for evidence, <b>Financial files</b> for Actuals and Plans, <b>Compare</b> for alternatives and <b>Decisions</b> for the outcome.</li>
+            </ol>
+            <figure>
+              <div class="screen">
+                <img src="/manual/add-case.jpg" width="628" height="620" alt="New case form with a car purchase question, adviser, status and the option to include an existing Actual.">
+                <span aria-hidden="true" style="left:3%;top:23%;width:94%;height:15%"></span>
+              </div>
+              <figcaption><b>New case</b> · The title identifies the topic. Put the client’s question and timing in Case summary.</figcaption>
+            </figure>
+            <p class="check">Look for the case title above the tabs. A meeting or file created here belongs to this case.</p>
+          </div>
+          <div class="task" id="move-items">
+            <h3>Assign a meeting, move a Plan or share an Actual</h3>
+            <p class="path">Client → Cases → Unassigned or an existing case</p>
+            <ul>
+              <li><b>Add to case</b> links an unassigned item to an existing case. You can also open the case and choose <b>Add existing</b>.</li>
+              <li>Open the item’s <b>More options</b> menu and choose <b>Move to case</b> to transfer a Plan or meeting. Select the destination. Check <b>Include related plans</b> only if you want the descendant Plans moved too. A recording and transcript travel with their meeting.</li>
+              <li>Choose <b>Share with another case</b> to use the same Actual twice. Both cases will see edits to that Actual. Use <b>Copy Actual</b> when the records need to diverge.</li>
+              <li><b>Remove from case</b> removes the link. Check <b>Unassigned</b> for an item with no remaining case.</li>
+            </ul>
+          </div>
+        </section>
+        <section id="meetings">
+          <h2>Meetings &amp; transcripts</h2>
+          <div class="task" id="add-meeting">
+            <h3>Save the client’s question and next action</h3>
+            <p class="path">Case → Meetings → Add meeting</p>
+            <ol>
+              <li>Enter <b>Meeting title</b> and <b>Meeting date</b>. Check the active case. Put what the client wants answered in <b>Client’s question</b>.</li>
+              <li>Put your working notes in <b>Adviser notes</b>. Use <b>Follow-up and figures to confirm</b> for a specific action, such as “Confirm the purchase year”.</li>
+              <li>Select <b>Save meeting</b>. Open the meeting by title. Select <b>Edit</b> to correct its details later.</li>
+            </ol>
+            <p class="check">Look in <b>Decisions → Follow-ups</b> for the meeting action. You can work from written notes alone.</p>
+          </div>
+          <div class="task" id="record">
+            <h3>Record audio or import an existing conversation</h3>
+            <p class="path">Meeting → Recording · Adviser workspace only</p>
+            <ol>
+              <li>Confirm everyone agrees to recording. Select the microphone, choose <b>Test mic</b> and check the level. Stop the test before starting the meeting.</li>
+              <li>Select <b>Start recording</b>. Use <b>Pause</b> and <b>Resume</b> if needed, then <b>Stop recording</b>. For an existing file, select <b>Import audio</b> instead.</li>
+              <li>Play back a short section. Select <b>Save recording</b> and confirm the saved recording appears. Replacing the audio can invalidate its linked transcript.</li>
+              <li>If local speech support is available, choose the speaker count and <b>Transcribe locally</b>. Check the transcript before saving it. For a written transcript, follow the next procedure.</li>
+            </ol>
+          </div>
+          <div class="task" id="transcript">
+            <h3>Import text and correct speaker roles</h3>
+            <p class="path">Meeting → Transcript → Import text</p>
+            <ol>
+              <li>Paste the conversation or choose <b>Open TXT, SRT or VTT</b>. Use one speaker per turn. Select <b>Import turns</b>.</li>
+              <li>Under <b>Speaker roles</b>, assign <b>Client</b> and <b>Adviser</b>. Correct individual turns where the speaker changes. Unassigned turns are excluded from analysis.</li>
+              <li>Use <b>Search transcript</b> to find amounts, ages and dates. Correct the text, choose <b>Save transcript</b> and open <b>Analysis</b>.</li>
+            </ol>
+            <figure>
+              <div class="screen">
+                <img src="/manual/transcript.jpg" width="1006" height="391" alt="Meeting transcript with Import text, assigned speaker roles and the first turns from Emma and Jamie.">
+                <span aria-hidden="true" style="left:3%;top:41.5%;width:19%;height:57.5%"></span>
+              </div>
+              <figcaption><b>Speaker roles</b> · Emma is the adviser and Jamie is the client. Check the labels before reviewing the analysis.</figcaption>
+            </figure>
+            <p class="check">Check that the client’s words appear under the Client role. If you change a saved transcript, review the analysis and its references again.</p>
+          </div>
+          <div class="task" id="meeting-analysis">
+            <h3>Check a source and confirm a financial update</h3>
+            <p class="path">Meeting → Analysis → Financial updates</p>
+            <ol>
+              <li>Read the summary and proposed scenarios. Select a numbered reference to jump to the original transcript turn. Confirm the speaker, amount and period, then return to <b>Analysis</b>.</li>
+              <li>Check the Actual selected under <b>Check against</b>. A cash balance can be matched when the client names a specific account. A future spending request belongs in a Plan.</li>
+              <li>For a verified change, select the matching row, choose <b>Review</b> and compare the balance date and proposed version. Use <b>Confirm update</b> only for changes you intend to apply to that Actual.</li>
+            </ol>
+            <p class="check">Open the Actual to verify the balance. Existing Plans keep their saved inputs. Use <a href="#baseline">Update baseline</a> to bring corrected facts into a Plan.</p>
+            <a href="#quick-meeting">See the meeting in Jamie’s travel case ↑</a>
+          </div>
+        </section>
+        <section id="actual">
+          <h2>Actuals &amp; financial records</h2>
+          <div class="task" id="create-actual">
+            <h3>Create a dated Actual</h3>
+            <p class="path">Case → Financial files → Add → Actual</p>
+            <ol>
+              <li>In an empty case, you can also choose <b>Add Actual</b>. Enter a <b>Snapshot name</b> that identifies the review. Set <b>As at date</b> to the date the balances represent.</li>
+              <li>Under <b>Starting figures</b>, choose a saved source or <b>Start with a blank file</b>. If copying, check the source date and version. The balances still need checking against the new statements.</li>
+              <li>Select <b>Create and open</b>. Check the file name, date and <b>Actual overview</b> tab before entering figures.</li>
+            </ol>
+            <p class="check">For a new review date, use a new Actual. To correct a figure at the original date, edit that Actual and check its <b>Version history</b>.</p>
+            <a href="#quick-actual">See the Actual overview in Jamie’s travel case ↑</a>
+          </div>
+          <div class="task" id="enter-records">
+            <h3>Enter balances, loans, income and expenses</h3>
+            <p class="path">Open an Actual → Financial records</p>
+            <p>Select the category across the top, then the record type. The <b>Add</b> button changes with the selected type. Give each account a distinct name so you can identify it in another form.</p>
+            <table>
+              <thead><tr><th>Category</th><th>What to enter or verify</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Cash</th><td>Account balance, amount set aside and interest rate. Link an offset to the correct loan. Check the maturity date for a term deposit.</td></tr>
+                <tr><th scope="row">Property &amp; other</th><td>Value, ownership share and valuation basis. Record the associated debt under Debts.</td></tr>
+                <tr><th scope="row">Investments</th><td>Check the investment account, holding, units and unit price. Check the holdings total against the statement.</td></tr>
+                <tr><th scope="row">Super</th><td>Fund, account, investment option, balance and statement date. Check which account receives contributions.</td></tr>
+                <tr><th scope="row">Debts</th><td>Outstanding balance, rate, remaining term and repayment details. Check the payment schedule against the loan.</td></tr>
+                <tr><th scope="row">Income / Expenses</th><td>Amount per payment, frequency, dates and linked accounts. Check gross and net amounts for income and avoid entering the same repayment twice.</td></tr>
+              </tbody>
+            </table>
+            <p>Use <b>All fields</b> for additional details and <b>Evidence &amp; notes</b> for the basis of an amount. Choose <b>Save record</b>, then select its name to check or correct it.</p>
+            <figure>
+              <div class="screen">
+                <img src="/manual/records.jpg" width="1006" height="379" alt="Financial records, Cash tab, with two bank accounts and Add cash account.">
+                <span aria-hidden="true" style="left:79.7%;top:39.5%;width:17.5%;height:13.5%"></span>
+              </div>
+              <figcaption><b>Cash &amp; deposits</b> · Here the two balances add up to the $32,500 shown in the Actual overview.</figcaption>
+            </figure>
+            <p class="check">Leave an unknown category as <b>Not collected</b>. Choose <b>Confirm none held</b> or <b>Confirm no payments</b> only after checking it is empty. Use <b>Mark as not collected</b> to reverse that confirmation.</p>
+          </div>
+          <div class="task" id="check-actual">
+            <h3>Reconcile the overview with the figures you entered</h3>
+            <p class="path">Actual overview → Assets &amp; liabilities or Income &amp; expenses</p>
+            <ol>
+              <li>Expand <b>Net worth</b> to inspect assets and debts. Check ownership shares and look for duplicate holdings if the total is too high.</li>
+              <li>Open <b>Available cash</b>. Compare liquid cash with the amount reserved. Term deposits are excluded from available cash.</li>
+              <li>Check <b>Monthly</b> and <b>Annual</b> under income and expenses. Annualised figures use the average monthly amount multiplied by twelve. Use recorded cash flow for payments in a specific period.</li>
+              <li>Review <b>Information to review</b> when present. Open the affected record, verify the missing amount, rate or date and save the correction.</li>
+            </ol>
+          </div>
+        </section>
+        <section id="movements">
+          <h2>Cash movements</h2>
+          <div class="task" id="transfer">
+            <h3>Record a transfer or dated payment</h3>
+            <p class="path">Financial file → Cash movements → Add movement</p>
+            <ol>
+              <li>Choose <b>Movement type</b> and <b>Posting date</b>. For a transfer, choose different paying and receiving accounts. If one is missing, add the eligible account in <b>Financial records</b>.</li>
+              <li>Enter the amount and any fee. Where applicable, select the matching income or expense record so PlanArc can identify the payment. Review the tax treatment and evidence.</li>
+              <li>Check the date relative to the file. A past payment uses <b>Record past payment</b>, the file date uses <b>Post movement</b>, and a future date uses <b>Schedule movement</b> where available.</li>
+            </ol>
+            <figure>
+              <div class="screen">
+                <img src="/manual/movements.jpg" width="454" height="261" alt="Transfer form with a posting date, paying account and receiving account.">
+                <span aria-hidden="true" style="left:2%;top:48%;width:96%;height:28%"></span>
+              </div>
+              <figcaption><b>Transfer</b> · The paying account is the source. The receiving account is the destination.</figcaption>
+            </figure>
+            <p class="check">Check the date, direction and amount in the list. A $500 transfer from savings to an everyday account moves cash between accounts. Enter the transfer once and check whether opening balances already include it.</p>
+          </div>
+        </section>
+        <section id="plans">
+          <h2>Plans &amp; variations</h2>
+          <div class="task" id="create-plan">
+            <h3>Build two alternatives from the same Actual</h3>
+            <p class="path">Case → Financial files → More options beside the Actual</p>
+            <ol>
+              <li>Choose <b>Create plan from Actual</b>. Check <b>Based on</b>, enter a descriptive <b>Plan name</b>, check the start date and choose <b>Create and open</b>.</li>
+              <li>On <b>Plan overview</b>, enter the first option and choose <b>Save plan</b> after editing. Use a specific name such as “Car · $18,000 once”.</li>
+              <li>Return to <b>Financial files</b>. Open the saved Plan’s menu and choose <b>Create variation</b>. Give it a new name and change the existing amount in the copy. Adding another goal would include both purchases.</li>
+            </ol>
+            <p class="check">In <b>Tree</b> view, expand the Actual to see the original Plan and its variation. In the variation, check the source version and the list of changes. The first Plan still holds the original amount.</p>
+            <a href="#quick-plan">See the plan in Jamie’s travel case ↑</a>
+          </div>
+          <div class="task" id="meeting-plans">
+            <h3>Create Plans from a meeting</h3>
+            <p class="path">Meeting → Plans → Starting file</p>
+            <ol>
+              <li>Select a dated Actual or saved Plan. If none exists, choose <b>Add Actual</b> and <a href="#create-actual">establish the starting position</a> first.</li>
+              <li>Under <b>Suggested plans</b>, check each proposal against its source turn. Select the alternatives you want, name them and choose <b>Review selected</b>. Check the destination case and confirm the number of Plans to create.</li>
+              <li>For a manual Plan, choose <b>Create plan from meeting</b> instead. For a transcript draft, choose the drafting method and <b>Draft plan via MCP</b>. Check the source quotes and figures, choose <b>Check changes</b> and then <b>Confirm &amp; create plan</b> when ready.</li>
+            </ol>
+            <p>External analysis in a configured workspace requires permission to send the selected text. Check the consent prompt before proceeding. You can use written notes or local rules without external analysis.</p>
+            <figure>
+              <div class="screen">
+                <img src="/manual/variation.jpg" width="1006" height="504" alt="Meeting plans shows the starting Actual, two suggestions, two saved travel Plans and Compare plans.">
+                <span aria-hidden="true" style="left:53.5%;top:36.5%;width:44.5%;height:46.5%"></span>
+              </div>
+              <figcaption><b>Meeting plans</b> · Check the starting file above both columns. Suggested plans appear on the left and saved versions on the right.</figcaption>
+            </figure>
+            <p class="check">Open <b>Saved plans</b> and verify the resulting file. Use <b>Compare with source</b> for one linked Plan or <b>Compare plans</b> for two alternatives.</p>
+          </div>
+          <div class="task" id="baseline">
+            <h3>Review versions and update a Plan’s baseline</h3>
+            <p class="path">Financial files → File menu → Version history</p>
+            <ol>
+              <li>Check which source version the Plan used. Compare it with the corrected Actual. For a later review date, decide whether a new Plan would better preserve the original comparison.</li>
+              <li>When <b>Update baseline</b> is available on the Plan, choose <b>New baseline</b>. Compare <b>Original</b>, <b>This plan</b> and <b>New value</b> for each change.</li>
+              <li>Tick <b>Use new value</b> only for the figures to carry across. Unticked figures stay as saved in the Plan. Choose <b>Save as v…</b> to create the next version.</li>
+            </ol>
+            <p class="check">Check the new version number and reopen <b>Compare</b>. A decision already saved keeps its original versions and results.</p>
+          </div>
+        </section>
+        <section id="retirement">
+          <h2>Retirement spending</h2>
+          <div class="task" id="projection">
+            <h3>Set the retirement date, duration and assumptions</h3>
+            <p class="path">Financial file → Tax &amp; retirement → Retirement → Edit retirement settings</p>
+            <ol>
+              <li>Enter <b>Retirement projection start</b> for a known date. Otherwise, leave that field blank and enter the date of birth and retirement age. Set <b>Retirement duration (years)</b>.</li>
+              <li>Enter ongoing annual spending at the file date’s prices. Keep temporary spending separate. Enter the annual inflation rate and the annual net nominal return as percentages. The return field expects a figure after tax and fees.</li>
+              <li>Enter any minimum cash reserve and target capital at the end of the projection. Review <a href="#funding">income and funding accounts</a>, then choose <b>Save settings</b>.</li>
+            </ol>
+            <p class="check">Check the start date and projection length. Year 1 is the first year of retirement. A year number in this model is counted from that date, even if the file was created much earlier.</p>
+          </div>
+          <div class="task" id="add-goal">
+            <h3>Add a one-off purchase or a temporary spending goal</h3>
+            <p class="path">Plan overview → Retirement spending → Add spending goal</p>
+            <ol>
+              <li>Set <b>Base annual budget (AUD)</b> to the usual spending amount. In Jamie’s example, enter <b>40500</b>.</li>
+              <li>Choose <b>Add spending goal</b> and complete one row using the table. Use separate Plans for these alternatives.</li>
+            </ol>
+            <table>
+              <thead><tr><th>Field</th><th>Five years of travel</th><th>One car purchase</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Goal name</th><td>Retirement travel</td><td>Car replacement</td></tr>
+                <tr><th scope="row">Extra AUD / year</th><td>6000</td><td>18000</td></tr>
+                <tr><th scope="row">Start year</th><td>1</td><td>2</td></tr>
+                <tr><th scope="row">Years to fund</th><td>5</td><td>1</td></tr>
+              </tbody>
+            </table>
+            <ol start="3">
+              <li>Check the projection, then select <b>Save plan</b>. If you entered an amount for the wrong purpose, use <b>Discard changes</b> before saving.</li>
+              <li>In <b>Retirement outlook</b>, choose <b>Budget</b> and <b>Saved inflation · File-date prices</b>. Change <b>Retirement year</b> to inspect the year before and after the expense finishes.</li>
+            </ol>
+            <figure>
+              <div class="screen">
+                <img src="/manual/car.jpg" width="1006" height="514" alt="One $18,000 car purchase in retirement year 2 takes that year’s budget to $58,500.">
+                <span aria-hidden="true" style="left:4%;top:68.5%;width:34.5%;height:15%"></span>
+              </div>
+              <figcaption><b>Car replacement</b> · Set Start year to 2 and Years to fund to 1. Only the middle bar includes the purchase.</figcaption>
+            </figure>
+            <p class="check">Compare the $18,000 car with a $28,000 car in a separate Plan. Year 2 spending rises from $58,500 to $68,500. Both return to $40,500 in year 3. The first projected shortfall moves from age 85 to 84.</p>
+            <p><b>Common mistake.</b> The first-year additional spending field applies only to year 1. Use a goal for a purchase in year 2. Entering the same expense in both places counts it twice.</p>
+            <a href="#fixed-draw">Next, compare two ways to fund the same car ↓</a>
+          </div>
+        </section>
+        <section id="funding">
+          <h2>Retirement income &amp; funding</h2>
+          <div class="task" id="retirement-income">
+            <h3>Add income that starts partway through retirement</h3>
+            <p class="path">Tax &amp; retirement → Retirement → Edit retirement settings</p>
+            <ol>
+              <li>Choose <b>Add income source</b>. Enter a name, income type and <b>Annual net income (AUD)</b>. Check the related record or manual assumption.</li>
+              <li>Set <b>First retirement year</b> and, for a temporary payment, <b>Last year, if limited</b>. Set <b>Index with inflation</b> according to the assumption.</li>
+              <li>For a government payment, review <b>Benefit assessment</b> and record the evidence or assumption. Confirm the income review only after checking all sources and any years with no income.</li>
+            </ol>
+            <figure>
+              <div class="screen">
+                <img src="/manual/income.jpg" width="1006" height="430" alt="First-year payments show $0 in government payments and $51,843.42 in withdrawals from Super.">
+                <span aria-hidden="true" style="left:1%;top:56.8%;width:98%;height:13.5%"></span>
+              </div>
+              <figcaption><b>First-year retirement payments</b> · This table uses prices at retirement. The assumed government payment starts in year 3, so the first row is zero in year 1.</figcaption>
+            </figure>
+            <p class="check">Jamie’s sample assumes an indexed $19,000 a year in first retirement-year dollars from year 3. Check years 2 and 3 under <b>Funding</b>. Eligibility remains unverified in the example.</p>
+          </div>
+          <div class="task" id="funding-order">
+            <h3>Choose which accounts fund spending first</h3>
+            <p class="path">Edit retirement settings → Add funding account</p>
+            <ol>
+              <li>Select an eligible cash, Super or investment account. If the list is empty, check the records in this file. Leave <b>Retirement balance override (AUD)</b> blank to use the file projection.</li>
+              <li>Check <b>Funds available from</b> and any confirmed Super minimum. Use <b>Move earlier</b> to change the withdrawal order. Check it from top to bottom.</li>
+              <li>Confirm that the list and order are complete, then choose <b>Save settings</b>. Inspect the annual cash flow and withdrawals for a year with extra spending.</li>
+            </ol>
+            <figure>
+              <div class="screen">
+                <img src="/manual/funding.jpg" width="1006" height="447" alt="Funding schedule lists the balanced Super fund first and the diversified ETF second.">
+                <span aria-hidden="true" style="left:1.3%;top:64%;width:39.5%;height:35%"></span>
+              </div>
+              <figcaption><b>Withdrawal order</b> · Read down the first column and check the access date for each account.</figcaption>
+            </figure>
+          </div>
+          <div class="task" id="fixed-draw">
+            <h3>Test a fixed annual Super withdrawal</h3>
+            <p class="path">Plan overview → Retirement spending → Annual Super withdrawal (AUD)</p>
+            <p>Leave the field blank for withdrawals as needed. To test a fixed draw, create a variation, enter <b>30000</b> and save it. Compare that variation with the original Plan. Access dates, minimums and available balances still matter.</p>
+            <p class="check">For Jamie’s $28,000 car, inspect year 2 in <b>Funding</b> at file-date prices. Both options spend $68,500. With the fixed draw, $30,000 comes from Super and $38,500 from the ETF. The change affects the source of funds even when the first gap is unchanged.</p>
+          </div>
+        </section>
+        <section id="super">
+          <h2>Super products</h2>
+          <div class="task" id="super-comparison">
+            <h3>Compare two retirement investment options</h3>
+            <p class="path">Financial records → Super → Compare Super products</p>
+            <ol>
+              <li>Choose the <b>Super account</b>. Check the starting balance. Use <b>Use recorded balance</b> if the illustration should match the file.</li>
+              <li>Choose a left fund, a right fund and their investment options. Keep the withdrawal amount and investment period consistent. Review the target mix, costs and risk flags.</li>
+              <li>Compare <b>Cash first</b> and <b>Proportional</b> if withdrawal order matters. Check the five-year balances, unfunded withdrawals and the dated sources under <b>Sources and scope</b>.</li>
+              <li>Choose <b>Select for review</b>, record the reason and any open questions, then select <b>Save product review</b>. An existing review uses <b>Update product review</b>.</li>
+            </ol>
+            <figure>
+              <div class="screen">
+                <img src="/manual/super.jpg" width="1006" height="460" alt="Retirement investment options shows the selected Super account, common assumptions and the left and right funds.">
+                <span aria-hidden="true" style="left:4.5%;top:61%;width:54%;height:17.5%"></span>
+              </div>
+              <figcaption><b>Fund selectors</b> · Compare both funds using the same balance, draw and time horizon. Check review flags before saving the research.</figcaption>
+            </figure>
+            <p class="check">Reopen <b>Saved review</b> on the account. The illustration assumes zero gross growth and covers selected costs. Saving research leaves the account, investments and retirement forecast assumptions unchanged.</p>
+          </div>
+        </section>
+        <section id="tax">
+          <h2>Personal tax</h2>
+          <div class="task" id="tax-settings">
+            <h3>Check the inputs for a financial year</h3>
+            <p class="path">Financial file → Tax &amp; retirement → Personal tax → Edit tax settings</p>
+            <ol>
+              <li>Check <b>Financial year starting July</b>. For the year beginning July 2026, enter 2026. Check residency and the recorded income, withholding and contribution amounts.</li>
+              <li>Review the levy treatment, offsets, additional income and deductions. Enter only adjustments additional to the file’s records. Record the basis in <b>Tax evidence and assumptions</b>.</li>
+              <li>Reconcile the full year before confirming the review. The confirmation treats blank adjustments as zero. Select <b>Save settings</b>.</li>
+            </ol>
+            <figure>
+              <div class="screen">
+                <img src="/manual/tax.jpg" width="1006" height="397" alt="Personal income tax shows Pending for the estimate with Edit tax settings at the top right.">
+                <span aria-hidden="true" style="left:81.5%;top:18%;width:16.5%;height:13%"></span>
+              </div>
+              <figcaption><b>Personal income tax</b> · Open Edit tax settings to review missing inputs. A pending amount is still unknown.</figcaption>
+            </figure>
+            <p class="check">Read <b>Pending information</b> first. If an input is unknown, keep it pending. Jamie’s sample uses separate net retirement assumptions, so retirement results can appear while the personal tax review remains open.</p>
+          </div>
+        </section>
+        <section id="compare">
+          <h2>Compare files</h2>
+          <div class="task" id="choose-pair">
+            <h3>Select a pair and identify what changed</h3>
+            <p class="path">Case → Compare → Left file and Right file</p>
+            <ol>
+              <li>Put the starting file or lower-cost option on the left and the alternative on the right. Check the names, dates and versions. Use <b>Swap sides</b> to reverse the order.</li>
+              <li>Read <b>Input differences</b> before interpreting the results. If you intended to change only the car price, check that the duration, income, inflation and withdrawal order still match.</li>
+              <li>Read amounts marked <b>Right − left</b> in that order. In the car example, $68,500 on the right less $58,500 on the left gives an extra $10,000 in year 2.</li>
+              <li>Open the relevant result section. For retirement, inspect <b>Budget</b>, <b>Funding</b>, <b>Super balance</b> and <b>Shortfall</b> for the same retirement year.</li>
+            </ol>
+            <p class="check">The case tab lists files in that case. Use <b>Compare client files</b> in the sidebar for a wider search. To adjust retirement assumptions, return to the Plan, save the change and reopen the comparison.</p>
+            <a href="#quick-compare">See the comparison in Jamie’s travel case ↑</a>
+          </div>
+          <div class="task" id="prices">
+            <h3>Choose a price basis and read the first shortfall</h3>
+            <p class="path">Compare → Retirement charts</p>
+            <table>
+              <thead><tr><th>Setting</th><th>When to use it</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Saved inflation · File-date prices</th><td>Compare purchasing power at the file date. For different dates, check the separate inflation rate between dates before comparing on one scale.</td></tr>
+                <tr><th scope="row">Saved inflation · Future dollars</th><td>Read the projected dollar amounts for each future year. A constant spending goal can rise in future dollars.</td></tr>
+                <tr><th scope="row">0% inflation · Preview only</th><td>Test sensitivity to inflation. Choose <b>Use saved inflation</b> before recording a choice when the preview differs from either file.</td></tr>
+              </tbody>
+            </table>
+            <p><b>Super ends</b> identifies when the selected Super funds run out. <b>First shortfall</b> identifies when all modelled sources together first fail to meet spending. Other accounts can cover the years in between. <b>Beyond projection</b> refers only to the years modelled.</p>
+          </div>
+          <div class="task" id="arrange">
+            <h3>Bring a hidden result back into view</h3>
+            <p>Choose <b>Manage sections</b>, select the needed rows or <b>Show all</b>, then choose <b>Done</b>. <b>Show changes</b> brings hidden changed sections back. Use the move handle to reorder a section. <b>Auto arrange</b> restores the suggested layout. <b>Undo layout</b> reverses the last layout change when available.</p>
+          </div>
+        </section>
+        <section id="decisions">
+          <h2>Record a decision</h2>
+          <div class="task" id="save-choice">
+            <h3>Save a selected Plan or keep the current strategy</h3>
+            <p class="path">Case → Compare → Selected file</p>
+            <ol>
+              <li>Save both files. For a comparison draft, use <b>Save</b> and <b>Confirm save</b>, or <b>Discard draft</b> to abandon it. Wait for both results and check the inflation setting.</li>
+              <li>Select <b>Record decision</b> on the Plan the client chose. When comparing an Actual with a Plan, use <b>Keep current strategy</b> on the Actual if the client chose the existing approach. PlanArc saves that choice as a separate Plan linked to the Actual.</li>
+              <li>Verify the selected and compared files. In <b>Decision notes</b>, state what the client chose and why. This reason appears in the client summary.</li>
+              <li>Choose <b>Confirm selection</b>. Open <b>Review decision and follow-ups</b> or the case’s <b>Decisions</b> tab.</li>
+            </ol>
+            <figure>
+              <div class="screen">
+                <img src="/manual/confirm.jpg" width="461" height="355" alt="Record the client’s selection dialog with the $18,000 car selected and a sample reason entered.">
+                <span aria-hidden="true" style="left:2.5%;top:47%;width:95%;height:25.5%"></span>
+              </div>
+              <figcaption><b>Decision notes</b> · This example is ready for confirmation. The car case starts without a saved choice.</figcaption>
+            </figure>
+            <p class="check">Find the new entry in <b>Decision history</b>. A case that was <b>Awaiting decision</b> returns to <b>In progress</b> so the remaining work can be reviewed.</p>
+          </div>
+          <div class="task" id="print-summary">
+            <h3>Read or print the client summary</h3>
+            <p class="path">Case → Decisions → Decision history → View saved selection</p>
+            <ol>
+              <li>Open the latest selection or choose an earlier entry by name and date. Verify the original question, both versions, chosen strategy, reason and key spending years.</li>
+              <li>Choose <b>Print client summary</b>. Check the client name and amounts in the browser’s print preview before choosing a printer or saving a PDF.</li>
+            </ol>
+            <figure>
+              <div class="screen">
+                <img src="/manual/summary.jpg" width="590" height="477" alt="Client summary shows the question, chosen travel strategy, file versions and first-year budgets of $46,500 and $50,500.">
+                <span aria-hidden="true" style="left:33%;top:52.5%;width:66.5%;height:13.5%"></span>
+              </div>
+              <figcaption><b>Client summary</b> · Check the selected and alternative versions against the meeting date before printing.</figcaption>
+            </figure>
+            <p class="check">The saved figures reflect the selection date. Later edits to a Plan do not rewrite this summary. Use <a href="#next-review">Review against latest Actual</a> for a later check.</p>
+            <a href="#quick-decision">See the decision in Jamie’s travel case ↑</a>
+          </div>
+        </section>
+        <section id="review">
+          <h2>Follow-ups &amp; reviews</h2>
+          <div class="task" id="complete-case">
+            <h3>Finish outstanding work and close the case</h3>
+            <p class="path">Case → Decisions → Follow-ups</p>
+            <ol>
+              <li>Enter the recommendation in <b>Recommendations</b>. Wait for <b>Saved</b>. Keep internal working notes in the adviser notes area.</li>
+              <li>Select <b>Add follow-up</b>, type an action and choose <b>Save</b>. Select the text of an existing item to edit a manual task or reopen its linked meeting.</li>
+              <li>Tick each item when complete. Check both meeting actions and manual tasks. After a decision is recorded and the open count reaches zero, select <b>Mark case complete</b>.</li>
+            </ol>
+            <p class="check">Look for <b>Completed</b> beside the case title. In <b>Cases</b>, choose the Completed filter to find the case again.</p>
+          </div>
+          <div class="task" id="next-review">
+            <h3>Review a saved choice against a later Actual</h3>
+            <ol>
+              <li>Create a new dated Actual from the latest verified position. Update the balances and keep the earlier Actual for historical comparison.</li>
+              <li>Open <b>Financial files → Balances over time</b>. Select the measure, date range and forecast Plan. Inspect an individual date. In a Plan, <b>Forecast</b> also shows opening figures and period-end balances.</li>
+              <li>Open <b>Decisions → View saved selection → Review against latest Actual</b>. Compare matching dates and accounts. A retirement year-end figure may be unavailable if the new Actual falls between projection dates.</li>
+            </ol>
+          </div>
+        </section>
+        <section id="problems">
+          <h2>Troubleshooting</h2>
+          <div class="task" id="missing-file">
+            <h3>I can’t see a client, Plan or meeting</h3>
+            <p>Clear filters, confirm the active client and check <b>Cases → Unassigned</b>. Use <b>Client meetings</b> for the entire client history. If the Plan belongs to another case, open that case or use <b>Compare client files</b>. A shared Actual can have different Plans in each case.</p>
+          </div>
+          <div class="task" id="no-result">
+            <h3>A result says Pending or a goal is missing</h3>
+            <p>Open the affected file and check its date, <b>Information to review</b> and <b>Pending information</b>. For retirement, verify the start date or age, duration, net return, inflation and both review confirmations. Check that the goal starts within the projection. A blank input can mean unknown. Enter zero only if it is correct.</p>
+          </div>
+          <div class="task" id="no-choice">
+            <h3>Record decision is missing or Confirm selection is disabled</h3>
+            <p>Select two different saved files, including at least one Plan. Save or discard drafts, restore saved inflation and wait for both previews. A previously selected side offers <b>View client summary</b>. If the confirmation dialog is open, enter the decision reason and check any required destination.</p>
+          </div>
+          <div class="task" id="cannot-save">
+            <h3>Changes won’t save or the file changed in another window</h3>
+            <p>Keep the current tab open. Check the error and correct the highlighted field. For a failed case note, choose <b>Retry</b>. If another window saved a newer version, retain your unsaved wording securely, reopen the latest version and compare it before reapplying only the intended changes. <b>Discard edits</b> abandons unsaved text.</p>
+          </div>
+          <div class="task" id="no-recording">
+            <h3>Recording or transcription is unavailable</h3>
+            <p>Check which edition is open. The interactive preview only plays a separate sample recording. In the adviser workspace, check microphone access and the selected input. Save the recording before transcription. If local speech support is unavailable, use <a href="#transcript">Import text</a> or enter written meeting notes.</p>
+          </div>
+        </section>
+        <section id="keys">
+          <h2>Keyboard shortcuts</h2>
+          <table>
+            <thead><tr><th>Keys</th><th>Action</th></tr></thead>
+            <tbody>
+              <tr><th scope="row"><kbd>/</kbd></th><td>Search this manual. Type a task or button name and press <kbd>Enter</kbd> to open the first match.</td></tr>
+              <tr><th scope="row"><kbd>Tab</kbd> / <kbd>Shift</kbd> + <kbd>Tab</kbd></th><td>Move forward or backward through controls and search results.</td></tr>
+              <tr><th scope="row"><kbd>Enter</kbd> / <kbd>Space</kbd></th><td>Follow a focused link with Enter. Use Space to toggle a focused checkbox.</td></tr>
+              <tr><th scope="row"><kbd>Esc</kbd></th><td>Dismiss the search results or close an open dialog.</td></tr>
+              <tr><th scope="row"><kbd>↑</kbd> / <kbd>↓</kbd></th><td>Reorder a comparison section when its move handle has focus.</td></tr>
+              <tr><th scope="row"><kbd>Ctrl</kbd> + click</th><td>Open the sidebar’s User manual link in a separate tab to keep a form in view.</td></tr>
+            </tbody>
+          </table>
+        </section>
+        <footer><a href="#sample">Back to quick start ↑</a><span>PlanArc user manual · <span data-release>v0.1.0</span></span></footer>
+      </main>
+    </div>
+    <script type="module" src="/src/guide.js"></script>
+  </body>
+</html>

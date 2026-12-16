@@ -1,0 +1,8 @@
+[build]
+builder = "RAILPACK"
+
+[deploy]
+startCommand = "python -m preview.railway"
+healthcheckPath = "/health"
+healthcheckTimeout = 120
+numReplicas = 1

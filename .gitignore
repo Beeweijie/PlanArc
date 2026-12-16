@@ -1,43 +1,48 @@
-.venv/
-__pycache__/
-*.py[cod]
-.rollback-backups/
-
-# Local archives and personal work
-/backups/
-/local/
-/.vscode/
-/.idea/
-
-# Python tooling output
-.pytest_cache/
-.mypy_cache/
-.ruff_cache/
-.coverage
-.coverage.*
-htmlcov/
-*.egg-info/
-
-# Frontend dependencies and build output
 node_modules/
 dist/
-coverage/
-*.tsbuildinfo
+.venv/
+.local/
+.railway/
+/docs/history/
+.idea/
+__pycache__/
+*.pyc
 
-# Local environment configuration and secrets
+# Local guidance and design drafts
+/AGENTS.md
+/docs/brand/advicetrail/
+/docs/brand/asset-marks/
+/docs/brand/folio-wordmark/
+/docs/brand/planarc/weight-comparison.jpg
+
+# Credentials and private keys
 .env
 .env.*
 !.env.example
 *.pem
 *.key
+*.pfx
+*.p12
+*.p8
+credentials*.json
 
-# Generated data and reports
-/exports/
-/artifacts/
+# Local databases, backups and exports
+*.sqlite*
+*.db
 *.log
-*.sqlite
-*.sqlite3
+*.zip
+*.7z
+*.bak
+backups/
+exports/
+uploads/
 
-# Operating system files
-.DS_Store
-Thumbs.db
+# Recordings, except for the two fictional examples
+*.mp3
+*.webm
+*.m4a
+*.ogg
+*.flac
+*.wav
+!/docs/fictional-advice.wav
+!/docs/fictional-retirement-review.wav

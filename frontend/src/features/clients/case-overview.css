@@ -1,0 +1,104 @@
+.case-workspace { overflow-wrap: anywhere; }
+.case-byline, .work-heading, .step-row, .step-row button, .follow-editor {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.case-byline { grid-column:1/-1; flex-wrap:wrap; margin:0; gap:6px 18px; font-size:13px; }
+.case-byline div { display:flex; align-items:baseline; gap:6px; flex-wrap:wrap; }
+.case-byline dt { color:#526359; }
+.case-byline dd { margin:0; font-weight:550; }
+.work-heading { justify-content: space-between; flex-wrap: wrap; }
+.case-workspace h2, .overview-decisions h2 { font-size:17px; }
+.case-decisions { margin-bottom:16px; }
+.case-summary label, .case-steps h2 { display:flex; align-items:center; gap:8px; }
+.case-summary label { cursor:text; }
+.case-summary svg { color:#597062; }
+.case-workspace textarea {
+  display: block;
+  field-sizing: content;
+  width: 100%;
+  min-width: 0;
+  max-height: 35vh;
+  resize: vertical;
+  padding: 4px 7px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  color: var(--ink);
+  background: transparent;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  scrollbar-color: #94ab99 transparent;
+}
+.case-workspace textarea::placeholder { color: #5c6b62; }
+.case-workspace textarea:hover { border-color: #b9cdbf; }
+.case-workspace textarea:focus { border-color: #507f5b; outline: 1px solid #507f5b; outline-offset: 0; background: white; }
+.case-workspace .case-summary textarea { font-size:15px; min-height:33px; margin:2px 0 0 -7px; resize:none; }
+.case-work-pair {
+  display:grid; grid-template-columns:minmax(0,1.05fr) minmax(0,1fr); background:var(--paper);
+  border:1px solid var(--line); border-radius:12px; margin-bottom:16px;
+}
+.case-summary, .case-notepad, .case-steps { padding:15px 18px 12px; min-width:0; }
+.case-notepad { border-radius:0 11px 11px 0; background:#f5f8f4; }
+.case-notepad h2, .case-notepad h2 small, .case-recommendations label {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.case-notepad label, .case-recommendations label { cursor: text; }
+.case-notepad h2 small { gap: 4px; font-weight: 480; font-size: 12px; letter-spacing: 0; color: #53695b; }
+.case-steps h2 small { font-size:12px; color:#516659; font-weight:500; }
+.case-steps .link { font-size:13px; }
+.case-steps .work-heading { gap:6px 12px; }
+.case-notepad textarea, .case-recommendations textarea { margin: 5px -8px 0; width: calc(100% + 16px); }
+.case-notepad textarea { min-height: 74px; }
+.writing-status { font-size: 12px; color: #45604f; }
+.writing-error { color: #973420; display: flex; gap: 10px; margin-bottom: 10px; flex-wrap: wrap; }
+.no-steps { margin:14px 0; color:#5c6b62; }
+.step-list { display:flex; flex-direction:column; overflow-y:auto; max-height:180px; scrollbar-color:#94ab99 transparent; margin-top:6px; }
+.step-row { gap:6px; flex:none; }
+.step-row button { flex: 1; text-align: left; padding: 5px 3px; justify-content: space-between; outline-offset: -2px; line-height: 1.5; }
+.step-row button span { white-space: pre-wrap; }
+.step-row button:hover span { text-decoration: underline; text-underline-offset: 3px; }
+.step-row svg { flex: none; color: var(--accent); }
+.step-row input { width: 16px; height: 16px; flex: none; margin: 0; accent-color: var(--green); cursor: pointer; }
+.step-row input:checked + button span { text-decoration: line-through; color: #516557; }
+.follow-editor { flex-wrap: wrap; gap: 12px; padding: 6px; }
+.follow-editor input { flex: 1; min-width: 150px; border: 1px solid #bdcdbf; border-radius: 6px; padding: 8px; }
+.follow-editor .step-remove { color: #96392c; }
+.case-recommendations { padding: 15px 18px 12px; margin-bottom: 16px; }
+.case-recommendations label svg { color: #597062; }
+.case-recommendations textarea { min-height: 32px; }
+.case-workspace .case-empty, .overview-decisions .case-empty { color: #55645b; font-size: 13px; }
+.overview-decisions.no-decisions { display: flex; align-items: center; gap: 16px; padding: 14px 18px; }
+.no-decisions .panel-head, .no-decisions .case-empty { padding: 0; }
+.overview-decisions .list-line { border-top: 1px solid var(--line); }
+@media print {
+  .case-notepad, .writing-error { display: none; }
+  .case-work-pair { display:block; }
+}
+.case-workspace .overview-finance .panel-head { justify-content:flex-start; }
+.case-workspace .overview-finance .panel-head .link { margin-left:auto; }
+.actual-caption, .actual-switch { color:#435d4c; font-size:13px; }
+.actual-caption { margin-left:6px; }
+.actual-switch { max-width:55%; border-radius:6px; border:1px solid #bdcdbf; padding:5px; background:white; }
+.case-comparison { margin-bottom:16px; }
+.case-comparison .panel-head { padding:14px 20px; flex-wrap:wrap; }
+.case-comparison .actions { flex-wrap:wrap; gap:18px; }
+.case-differences { display:flex; align-items:center; gap:6px; font-size:13px; color:#41594a; cursor:pointer; }
+.case-differences input { accent-color:var(--green); margin:0; width:15px; height:15px; }
+.case-matrix { overflow:auto; max-height:355px; scrollbar-color:#94ab99 transparent; }
+.case-matrix table { table-layout:fixed; font-size:13px; font-variant-numeric:tabular-nums; border-collapse:separate; border-spacing:0; }
+.case-matrix :is(th,td) { font-size:13px; padding:9px 17px; text-align:right; letter-spacing:0; color:var(--ink); height:auto; white-space:normal; width:auto; }
+.case-matrix tr { cursor:default; }
+.case-matrix tr > th:first-child { position:sticky; left:0; z-index:1; text-align:left; width:196px; }
+.case-matrix thead th { position:sticky; top:0; z-index:2; vertical-align:bottom; background:#f6f8f5; }
+.case-matrix thead th:first-child { z-index:3; }
+.case-matrix .link { text-align:right; display:inline; white-space:normal; overflow-wrap:anywhere; font-size:13px; }
+.case-matrix .link:hover { text-decoration:underline; text-underline-offset:3px; }
+.case-matrix th small { display:block; margin-top:3px; color:#516557; font-size:12px; font-weight:400; }
+.case-matrix tbody th { font-weight:500; background:var(--paper); }
+.case-matrix tbody tr.different > * { background:#edf5ed; color:#214d35; font-weight:650; }
+.case-price-note { padding:12px 18px; margin:0; font-size:13px; color:#536659; }
+.decision-label { display:grid; flex:1; gap:4px; min-width:0; overflow-wrap:anywhere; }
+.decision-label > span { font-size:13px; color:#516557; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <title>PlanArc</title>
+  <rect width="64" height="64" rx="15" fill="#154735"/>
+  <path fill="#fcfdf7" d="M15 53V28.5C15 17.8 22.3 10.5 33 10.5C40.9 10.5 46.8 14.7 49.4 21.4L42.6 24.7C41 20.4 37.6 17.8 33 17.8C26.6 17.8 22.5 22 22.5 28.5V53Z"/>
+  <path fill="#9be5ac" d="M27 43.5V36.8C36.2 36.8 44.2 32.6 50.4 24.8C49.8 36.6 41.4 43.5 28.8 43.5Z"/>
+</svg>

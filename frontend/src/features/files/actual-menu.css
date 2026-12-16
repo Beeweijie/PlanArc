@@ -1,0 +1,10 @@
+.actual-menu { position:relative; }
+.actual-heading .actual-menu > button { padding-inline:9px; }
+.actual-menu-list {
+  position:absolute; z-index:5; top:calc(100% + 5px); right:0;
+  display:grid; background:white; padding:5px; border:1px solid var(--line); border-radius:10px;
+  min-width:165px; box-shadow:0 6px 20px #1737211a;
+}
+.actual-menu-list button { text-align:left; padding:9px 12px; font-size:14px; border-radius:6px; white-space:nowrap; }
+.actual-menu-list button:hover,.actual-menu-list button:focus-visible { background:#edf4ed; }
+.actual-menu-list.above { top:auto; bottom:calc(100% + 5px); }

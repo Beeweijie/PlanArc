@@ -1,0 +1,68 @@
+.year-funding { container-type:inline-size; min-width:0; font-variant-numeric:tabular-nums; }
+.plan-outlook { min-width:0; }
+.plan-outlook .year-funding { border:0; padding:0; margin-top:18px; }
+.funding-nav,.plot-basis,.year-selector,.year-jumps { display:flex; flex-wrap:wrap; align-items:center; gap:8px 14px; }
+.funding-nav,.plot-basis { justify-content:space-between; }
+.plot-basis { margin-top:12px; font-size:14px; color:#53645a; }
+.year-funding select,.cmp-results-head select,.cmp-forecast-controls select { border:1px solid #c9d6cb; background:#fff; border-radius:5px; color:#294837; }
+.plot-basis small:first-child { font-weight:600; font-size:14px; color:var(--ink); }
+.funding-nav select { font-size:12px; min-height:30px; }
+.funding-plots { display:grid; grid-template-columns:repeat(var(--columns),minmax(0,1fr)); gap:20px; }
+.funding-plots>div { display:flex; flex-direction:column; min-width:0; }
+.funding-plots .data-plot { margin-top:auto; }
+.funding-plots strong { display:block; margin:10px 0 5px; overflow-wrap:anywhere; font-size:14px; font-weight:620; }
+.year-selector { border-block:1px solid var(--line); padding:10px 0; margin-top:12px; }
+.year-selector label { font-weight:600; }
+.year-selector select { min-width:62px; font-variant-numeric:tabular-nums; }
+.year-jumps { font-size:12px; gap:6px; }
+.year-jumps button { padding:5px 8px; color:#28543c; border-radius:4px; background:#f0f5ef; }
+.year-jumps button:hover { background:#deecdf; }
+.year-jumps button[aria-pressed=true] { color:white; background:var(--green); }
+.budget-difference { display:flex; flex-wrap:wrap; gap:5px 16px; align-items:baseline; padding:12px 0; color:#254f3b; border-bottom:1px solid var(--line); }
+.budget-difference span { color:#50655b; font-size:12px; }
+.budget-difference b { font-weight:625; font-size:14px; }
+.year-funding .funding-file { overflow-wrap:anywhere; }
+.year-funding .funding-file>dl { margin:10px 0; }
+.year-funding .funding-file dl>div { line-height:1.5; }
+.funding-file dl .year-balance { border-top:1px solid var(--line); padding-top:6px; margin-top:6px; }
+.funding-file .year-short { font-weight:600; color:#a33c2d; }
+.year-funding .pension-basis { display:block; font-size:12px; margin-top:8px; }
+@container (min-width:460px) and (max-width:640px) {
+  .funding-plots { gap:8px; }
+  .funding-plots strong { font-size:12px; min-height:34px; }
+  .funding-plots>div { display:grid; grid-template-rows:1fr auto; min-width:0; }
+  .funding-plots svg text { font-size:11px; }
+}
+@container (max-width:459px) {
+  .funding-plots { grid-template-columns:minmax(0,1fr); gap:6px; }
+  .year-total small { display:block; margin:0; }
+  .year-funding .plot-switch button { padding:6px 8px; }
+}
+@container (max-width:420px) {
+  .year-funding .funding-columns { grid-template-columns:minmax(0,1fr); }
+}
+.period-budget { padding-top:12px; }
+.funding-file .covered { display:block; margin-top:5px; }
+.period-budget button { display:grid; width:100%; grid-template-columns:108px 1fr; gap:10px; text-align:left; align-items:center; margin-top:6px; padding:14px 12px; border-block:1px solid transparent; }
+.period-budget button:hover { background:#f5f8f5; }
+.period-budget button[aria-pressed=true] { background:#eef5ee; }
+.period-budget button strong { font-weight:600; font-size:13px; }
+.period-values { display:grid; gap:9px; }
+.period-values>span { display:grid; grid-template-columns:1fr minmax(82px,auto); align-items:center; gap:8px; }
+.period-values b { text-align:right; font-size:13px; font-weight:600; }
+.period-track { height:15px; background:#e0e7e2; display:block; }
+.period-track i { display:block; height:100%; }
+@container (max-width:420px) {
+  .period-budget button { grid-template-columns:1fr; }
+}
+.funding-columns { align-items:start; }
+.funding-file dd { white-space:nowrap; }
+.funding-file .year-total { display:flex; align-items:baseline; flex-wrap:wrap; column-gap:8px; }
+.funding-file .year-total small { margin:0; }
+@container (max-width:640px) {
+  .funding-file .year-total { display:block; }
+  .funding-file .year-total small { display:block; }
+}
+.chart-prices{display:inline-flex;align-items:center;gap:8px;font-size:12px;color:#46594d;flex-wrap:wrap}
+.chart-prices select{background:white;border:1px solid #c9d6cb;border-radius:5px;font-size:13px;color:#294837;min-height:30px;width:auto;padding:4px 8px}
+.plan-outlook .chart-prices{margin:4px 0 12px}

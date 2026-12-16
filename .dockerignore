@@ -1,0 +1,13 @@
+# Exclude the local workspace and historical material from the build context.
+.local/
+docs/history/
+.git/
+.idea/
+.venv/
+**/node_modules/
+**/__pycache__/
+**/*.pyc
+**/*.sqlite*
+**/*.db
+**/*.log
+**/.env*

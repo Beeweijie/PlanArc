@@ -1,0 +1,27 @@
+.super-legend {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 20px;margin:12px 0 6px;color:#506459;font-size:14px}
+.super-legend .data-key {margin:0;font-size:14px;font-weight:620;gap:8px 26px}
+.super-legend .data-key span {color:#1a6649}
+.super-legend .data-key span:has(.dash) {color:#315f9c}
+.super-legend .data-key i {width:28px;border-top-width:3px}
+.super-chart .data-plot svg text {font-size:14px}
+.super-chart .data-plot svg .super-event {fill:#2a4738;font-weight:600}
+.super-chart .plot-tip {width:225px;font-size:13px}
+.super-chart svg:focus-visible {outline:2px solid var(--green);outline-offset:3px}
+.super-chart+.year-selector {justify-content:space-between}
+.super-chart+.year-selector select {min-height:34px}
+.year-funding .super-chart+.year-selector .year-jumps button {font-size:13px;background:white;color:#2b4a3a;border:1px solid #cfdbd3;padding:7px 11px;border-radius:6px}
+.year-funding .super-chart+.year-selector .year-jumps button:hover {background:#eef5ef}
+.year-funding .super-chart+.year-selector .year-jumps button[aria-pressed=true] {color:white;background:var(--green);border-color:var(--green)}
+.super-summary {overflow-x:auto;margin-top:7px}
+.super-summary table {min-width:595px;table-layout:fixed}
+.super-summary table :is(td,th) {width:auto;height:auto;padding:6px 11px;background:transparent;color:var(--ink);font-size:14px;text-align:right;overflow-wrap:anywhere;white-space:normal;vertical-align:middle}
+.super-summary table th {font-weight:520;color:#4a6054}
+.super-summary th:first-child {text-align:left;width:29%}
+.super-summary thead th {border-top:none;vertical-align:bottom}
+.super-summary thead small {display:block;color:#526458;font-weight:400}
+.super-summary tbody tr {cursor:default}
+.super-summary tbody tr:first-child {background:#f1f6f2}
+.super-summary tbody tr:first-child th {font-size:16px;font-weight:630;color:var(--ink)}
+.super-summary tbody tr:first-child td {font-size:clamp(17px,2.1cqw,23px);letter-spacing:-.03em;font-weight:650}
+.super-summary p {padding:12px 0 2px;margin:5px 0 0;border-top:1px solid var(--line);color:#4a6054;line-height:1.5}
+.super-summary p strong {margin-right:8px;font-weight:630;color:var(--ink)}

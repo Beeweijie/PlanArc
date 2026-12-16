@@ -1,2 +1,0 @@
-# Add verified Python dependencies during implementation.
-# This architecture skeleton has no runtime dependencies yet.

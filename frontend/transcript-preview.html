@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <link rel="icon" href="/planarc.svg">
+  <title>Transcript preview · PlanArc</title>
+  <style>
+    @font-face { font-family: "DM Sans"; src: url("/fonts/dm-sans.ttf"); font-weight: 100 1000; font-display: swap; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #fff; color: #232d28; font: 16px/1.55 "DM Sans", Arial, sans-serif; }
+    main { max-width: 926px; margin: auto; padding: 0 30px 90px; }
+    header { position: sticky; top: 0; background: #fff; padding: 25px 0 15px; border-bottom: 1px solid #dfe6de; z-index: 1; }
+    .top, .player, .people div { display: flex; align-items: center; gap: 16px; }
+    h1 { margin: 0; font-size: 22px; line-height: 1.3; letter-spacing: -.02em; }
+    .top div { margin-right: auto; }
+    small { font-size: 14px; color: #58695f; }
+    button, input, select { font: inherit; color: inherit; }
+    button { display: inline-flex; align-items: center; justify-content: center; gap: 7px; cursor: pointer;
+      padding: 7px 9px; font-size: 14px; font-weight: 600; color: #214f39; background: transparent; border: 0; border-radius: 6px; }
+    button:hover, button[aria-expanded=true] { background: #edf4ed; }
+    button:active { background: #e0ecdf; }
+    button:disabled { opacity: .55; cursor: default; }
+    button.outline { border: 1px solid #c9d6cc; padding-inline: 13px; }
+    svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+    :focus-visible { outline: 2px solid #477157; outline-offset: 2px; }
+    ::selection { background: #d4e8d6; }
+    .people { margin: 13px 0; font-size: 14px; }
+    .people div { padding: 5px 0; gap: 9px; }
+    .people input, .people select { padding: 4px 8px; border: 1px solid #c9d6cc; border-radius: 5px; }
+    .people span { min-width: 8em; color: #58695f; }
+    .player { margin-top: 15px; gap: 13px; color: #526458; font-variant-numeric: tabular-nums; font-size: 13px; }
+    #play { border-radius: 50%; background: #214f39; color: white; width: 32px; height: 32px; padding: 8px; }
+    #play:hover { background: #37684e; }
+    #play svg { fill: currentColor; stroke: none; }
+    #seek { margin: 0; flex: 1; accent-color: #37684e; cursor: pointer; height: 5px; }
+    #notice { color: #526458; margin: 10px 0 0; font-size: 14px; }
+    #notice:empty { display: none; }
+    article { padding-top: 11px; }
+    section { display: grid; grid-template-columns: 59px 74px minmax(0,1fr); align-items: baseline;
+      padding: 9px 9px 9px 0; border-radius: 6px; scroll-margin-top: 156px; }
+    section.playing { background: #edf5eb; }
+    .time { opacity: 0; justify-self: start; padding: 0 7px; color: #37684e; font-size: 13px;
+      font-weight: 550; font-variant-numeric: tabular-nums; transition: opacity .12s ease-out; line-height: 25px; }
+    section:hover .time, .time:focus-visible { opacity: 1; }
+    .time:hover { background: #e4eee3; text-decoration: underline; text-underline-offset: 3px; }
+    strong { font-size: 15px; color: #214f39; font-weight: 700; overflow-wrap: anywhere; padding-right: 9px; }
+    .text { margin: 0; outline: none; white-space: pre-wrap; overflow-wrap: anywhere; caret-color: #214f39;
+      cursor: text; border-radius: 3px; min-height: 1.55em; }
+    .text:focus { outline: 1px solid #a2bda9; outline-offset: 4px; }
+    .text:empty:before { content: "Enter text"; color: #5b6b60; }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <div class="top">
+        <div><h1>Meeting transcript</h1><small id="context">Loading transcript…</small></div>
+        <button id="speakers" aria-controls="people" aria-expanded="false" disabled>Speakers</button>
+        <button id="download" class="outline" disabled>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>
+          Download TXT
+        </button>
+      </div>
+      <div id="people" class="people" hidden></div>
+      <div class="player">
+        <button id="play" aria-label="Play recording" disabled>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path id="icon" d="M6 3v18l15-9z"/></svg>
+        </button>
+        <span id="now">0:00</span>
+        <input id="seek" aria-label="Recording position" type="range" min="0" step=".01" value="0" disabled>
+        <span id="duration">–:––</span>
+        <audio id="audio" preload="metadata"></audio>
+      </div>
+      <div id="notice" role="status"></div>
+    </header>
+    <article aria-label="Conversation"></article>
+  </main>
+  <script type="module">
+    import {api} from "./src/shared/api.js";
+    import {roles} from "./src/features/meetings/transcript.js";
+    const get = id => document.getElementById(id);
+    const audio = get("audio"), seek = get("seek"), notice = get("notice");
+    const clock = s => Math.floor(s/60) + ":" + String(Math.floor(s%60)).padStart(2,"0");
+    const article = document.querySelector("article");
+    const changed = () => {notice.textContent = "Preview only. Download a TXT copy to keep your edits.";};
+    const play = () => audio.play().catch(() => {notice.textContent = "Audio unavailable. Reopen the preview to try again.";});
+    function element(tag,parent,cls,text) {
+      const node = document.createElement(tag);
+      node.className = cls;
+      node.textContent = text;
+      parent.append(node);
+      return node;
+    }
+    function render(meeting) {
+      const turns = meeting.transcript;
+      if(!turns.length) throw Error("Missing transcript");
+      get("context").textContent = "Jamie Parker · 15 Dec 2026 · Preview";
+      const people = new Map();
+      const rows = turns.map((turn,i) => {
+        const row = element("section",article,"","");
+        const time = element("button",row,"time",clock(turn.start));
+        time.setAttribute("aria-label","Play from "+time.textContent);
+        time.onclick = () => {audio.currentTime = turn.start; play();};
+        const name = element("strong",row,"",turn.speaker);
+        const text = element("p",row,"text",turn.text);
+        text.setAttribute("role","textbox");
+        text.setAttribute("aria-label","Turn "+(i+1)+" text");
+        text.contentEditable = "plaintext-only";
+        text.spellcheck = false;
+        text.oninput = changed;
+        text.onkeydown = e => {
+          if(e.key==="Enter" && !e.isComposing) {
+            e.preventDefault();
+            (rows[i+1]?.text || text).focus();
+          }
+        };
+        if(!people.has(turn.speaker)) people.set(turn.speaker,[]);
+        people.get(turn.speaker).push({name,turn});
+        return {row,text,turn};
+      });
+      for(const [speaker,group] of people) {
+        const line = element("div",get("people"),"","");
+        element("span",line,"",group.length+" turns");
+        const input = element("input",line,"","");
+        input.setAttribute("aria-label",speaker+" name");
+        input.value = speaker;
+        input.maxLength = 60;
+        const select = element("select",line,"","");
+        select.setAttribute("aria-label",speaker+" role");
+        for(const role of roles) select.add(new Option(role,role));
+        select.value = group[0].turn.role;
+        function apply() {
+          for(const {name,turn} of group) {
+            name.textContent = turn.speaker = input.value.trim() || speaker;
+            name.title = turn.role = select.value;
+          }
+        }
+        apply();
+        input.oninput = () => {apply();changed();};
+        select.onchange = () => {apply();notice.textContent = "Preview only. TXT includes names and dialogue, without roles.";};
+      }
+      get("speakers").disabled = false;
+      get("speakers").onclick = e => {
+        const panel = get("people");
+        panel.hidden = !panel.hidden;
+        e.currentTarget.setAttribute("aria-expanded",String(!panel.hidden));
+      };
+      get("download").disabled = false;
+      get("download").onclick = () => {
+        const lines = rows.map(({turn,text}) => turn.speaker+": "+text.innerText.replace(/[\r\n]+/g," ").trim());
+        const url = URL.createObjectURL(new Blob(["\uFEFF",lines.join("\r\n\r\n")],{type:"text/plain;charset=utf-8"}));
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = "Jamie-Parker-transcript.txt";
+        link.click();
+        setTimeout(()=>URL.revokeObjectURL(url),1000);
+      };
+      audio.onloadedmetadata = () => {
+        seek.max = audio.duration;
+        get("duration").textContent = clock(audio.duration);
+        get("play").disabled = seek.disabled = false;
+      };
+      audio.onerror = () => {notice.textContent = "Recording unavailable. You can still read and download the transcript.";};
+      audio.onplay = audio.onpause = () => {
+        get("icon").setAttribute("d",audio.paused?"M6 3v18l15-9z":"M5 4h5v16H5zM14 4h5v16h-5z");
+        get("play").setAttribute("aria-label",audio.paused?"Play recording":"Pause recording");
+      };
+      get("play").onclick = () => audio.paused ? play() : audio.pause();
+      seek.oninput = () => {audio.currentTime = Number(seek.value);};
+      audio.ontimeupdate = () => {
+        const s = audio.currentTime;
+        seek.value = s;
+        get("now").textContent = clock(s);
+        for(const {turn,row} of rows) row.classList.toggle("playing",turn.start<=s && s<turn.end);
+      };
+      audio.src = "/api/clients/retirement-outlook-demo/audio/"+encodeURIComponent(meeting.audio_id);
+    }
+    try {
+      const {client} = await api("/clients/retirement-outlook-demo");
+      render(client.meetings.find(m=>m.id==="demo-car-review-20261215"));
+    } catch {
+      get("context").textContent = "Unable to open Jamie’s demo. Check the local service and refresh.";
+    }
+  </script>
+</body>
+</html>
