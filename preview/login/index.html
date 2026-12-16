@@ -14,13 +14,13 @@
       <section aria-labelledby="title">
         <div class="brand"><img src="/planarc.svg" alt="" width="38" height="38">PlanArc</div>
         <h1 id="title">Sign in</h1>
-        <p>Access your financial adviser workspace.</p>
+        <p>{introduction}</p>
         <form action="/api/session" method="post">
           <label for="username">Username</label>
-          <input id="username" name="username" autocomplete="username" spellcheck="false" required>
+          <input id="username" name="username" value="{username}" autocomplete="username" spellcheck="false" required>
           <label for="password">Password</label>
           <div class="secret">
-            <input id="password" type="password" name="password" autocomplete="current-password" required>
+            <input id="password" type="password" name="password" value="{password}" autocomplete="current-password" required>
             <button type="button" id="reveal" aria-label="Show password" aria-controls="password">
               <svg viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/>

@@ -12,7 +12,10 @@
     </tr>
     <tr>
       <td><h3>YouTube</h3></td>
-      <td></td>
+      <td><h3><a href="https://youtu.be/oCuzV38lZUg">PlanArc Product Demo</a></h3>
+        Watch a 58-second walkthrough of AI meeting analysis, financial data entry and side-by-side plan comparisons.
+        <a href="https://github.com/Beeweijie/PlanArc/raw/refs/heads/main/docs/demos/PlanArc-Product-Demo.mp4">Download the MP4 (1080p)</a>
+      </td>
     </tr>
   </tbody>
 </table>
@@ -32,7 +35,7 @@
   </tbody>
 </table>
 
-Open the URL above in a desktop browser. Enter the demo username and password on the PlanArc sign-in page, then select **Sign in** to open **Workspace**. If you’re already signed in, Workspace opens directly.
+Open the [demo](https://planarc-production.up.railway.app/) in a desktop browser. The username and password are already filled in. Select **Sign in** to open **Workspace**. If you’re already signed in, Workspace opens directly.
 
 Select **View clients** to explore the sample records, or open **User manual** at the bottom left for the [five-minute walkthrough](https://planarc-production.up.railway.app/guide.html#sample). Select **Sign out** at the top right when you finish.
 

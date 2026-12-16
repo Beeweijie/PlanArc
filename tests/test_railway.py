@@ -71,6 +71,26 @@ class RailwayTests(TestCase):
             caps = api.get(self.path + "/meetings/car-review/capabilities").json()
             self.assertEqual(caps, dict(speech=False, semantic=False, openai=False, codex=False))
 
+    def test_only_public_demo_credentials_are_prefilled(self):
+        template = Path(__file__).resolve().parents[1] / "preview/login/index.html"
+        (self.root / "site/login/index.html").write_bytes(template.read_bytes())
+        with self.start() as api:
+            page = api.get("/login").text
+            self.assertIn('name="username" value=""', page)
+            self.assertIn('name="password" value=""', page)
+            self.assertNotIn(self.password, page)
+            self.assertNotIn("PlanArc-Demo-2026", page)
+
+        self.password = "PlanArc-Demo-2026"
+        with self.start() as api:
+            for path in ("/", "/login/", "/login/index.html"):
+                page = api.get(path).text
+                self.assertIn('name="username" value="demo"', page)
+                self.assertIn('type="password" name="password" value="PlanArc-Demo-2026"', page)
+            self.assertEqual(api.get(self.path).status_code, 401)
+            self.login(api)
+            self.assertEqual(api.get(self.path).status_code, 200)
+
     def test_sign_in_errors_and_origin(self):
         with self.start() as api:
             credentials = {"username": "demo", "password": self.password}

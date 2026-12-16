@@ -6,11 +6,12 @@ import secrets
 from time import monotonic
 
 import uvicorn
-from fastapi.responses import FileResponse, JSONResponse, RedirectResponse, Response
+from fastapi.responses import HTMLResponse, JSONResponse, RedirectResponse, Response
 
 from preview.server import ROOT, prepare_data, preview_app
 
 COOKIE = "__Host-planarc"
+PUBLIC_DEMO_PASSWORD = "PlanArc-Demo-2026"  # Published with the shared demo in README.md.
 SESSION_SECONDS = 8 * 60 * 60
 PUBLIC_FILES = {"/planarc.svg", "/fonts/dm-sans.ttf", "/login/signin.css",
                 "/login/signin.js", "/login/landscape.svg"}
@@ -44,6 +45,13 @@ def create_app(root, volume, domain, password):
     site = root / "site"
     if not all((site / name).is_file() for name in ("index.html", "guide.html", "login/index.html")):
         raise RuntimeError("Missing built demo pages.")
+    # Only prefill the public trial. Never interpolate a deployment's private password.
+    public_demo = secrets.compare_digest(password, PUBLIC_DEMO_PASSWORD)
+    login_html = (site / "login/index.html").read_text(encoding="utf-8").format(
+        username="demo" if public_demo else "",
+        password=PUBLIC_DEMO_PASSWORD if public_demo else "",
+        introduction="Select Sign in to try the demo." if public_demo else "Access your financial adviser workspace.",
+    )
     data = volume / "planarc-demo" / release
     data.mkdir(parents=True, exist_ok=True)
     prepare_data(data, release)
@@ -92,7 +100,7 @@ def create_app(root, volume, domain, password):
         if reading and path in ("/login", "/login/", "/login/index.html"):
             if signed_in:
                 return RedirectResponse("/#workspace", status_code=303)
-            return FileResponse(site / "login/index.html")
+            return HTMLResponse(login_html)
         if not signed_in:
             if reading and path in ("/", "/index.html", "/guide.html"):
                 return RedirectResponse("/login", status_code=303)
