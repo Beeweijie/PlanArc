@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en-AU">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#154735">
+    <title>Sign in · PlanArc</title>
+    <link rel="icon" href="/planarc.svg">
+    <link rel="stylesheet" href="/login/signin.css">
+    <script src="/login/signin.js" defer></script>
+  </head>
+  <body>
+    <main>
+      <section aria-labelledby="title">
+        <div class="brand"><img src="/planarc.svg" alt="" width="38" height="38">PlanArc</div>
+        <h1 id="title">Sign in</h1>
+        <p>Access your financial adviser workspace.</p>
+        <form action="/api/session" method="post">
+          <label for="username">Username</label>
+          <input id="username" name="username" autocomplete="username" spellcheck="false" required>
+          <label for="password">Password</label>
+          <div class="secret">
+            <input id="password" type="password" name="password" autocomplete="current-password" required>
+            <button type="button" id="reveal" aria-label="Show password" aria-controls="password">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/>
+                <circle cx="12" cy="12" r="3"/>
+                <path class="slash" d="m3 3 18 18"/>
+              </svg>
+            </button>
+          </div>
+          <p id="error" role="alert"></p>
+          <button type="submit" id="submit">
+            <span>Sign in</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+          </button>
+          <noscript>Enable JavaScript to sign in to PlanArc.</noscript>
+        </form>
+        <p class="notice">Shared demo · Use fictional data only</p>
+      </section>
+    </main>
+    <div class="landscape" aria-hidden="true"></div>
+  </body>
+</html>

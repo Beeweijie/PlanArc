@@ -1,6 +1,10 @@
 # PlanArc v0.1 · Cloud demo checklist
 
-**16 December 2026 · Local desktop and API checks passed. Cloud access pending.**
+**16 December 2026 · Local desktop checks and hosted HTTPS login checks passed.**
+
+The [PlanArc sign-in page](https://planarc-production.up.railway.app/login) runs on Railway. The sign-in update reused release ID `20261216104803` and the existing four fictional client files. In a desktop browser, the [README login](../README.md#planarc-demo-login) opened Workspace directly. Refreshing kept the session active. The five-minute guide opened from the sidebar and returned to Workspace. Signing out and using the browser’s Back button both showed the sign-in page.
+
+Signed-out requests for the workspace and guide redirected to the sign-in page. Client data, a sample screenshot and example audio returned HTTP 401 without a browser authentication challenge. The HTTPS check verified 45 web files and the example recording against the package. The signed-out session could no longer read the directory.
 
 See [Railway setup and local verification](railway.md) for the release workflow, access settings and data lifecycle.
 
@@ -17,7 +21,7 @@ For a private first look, share only the built `PlanArc-v0.1.0-guide.html` attac
 - [ ] **Check the deployed build in a desktop browser.** Open the guide in a fresh session. Follow Meeting → Actual → Plan → Compare → Decisions. Check the figures below, save a fictional car decision, reload and reopen both versions and the reason. Confirm that links stay on the hosted domain. Test a restart and the promised reset behaviour.
 - [x] **Record the local build.** The guide, ZIP, [frontend manifest](../frontend/package.json) and [lockfile](../frontend/package-lock.json) use version 0.1.0. Keep the clean source snapshot and the checksums below. Record the hosted build separately if it changes.
 - [ ] **Plan for shutdown.** Check the hosting cost limit and practise disabling access or restoring the previous build.
-- [ ] **Verify the tester login before sharing.** The [project README](../README.md) shows a public example login. For an invitation-only demo, use a different password and send the link and login details privately. For a public trial with fictional records, set `PLANARC_DEMO_PASSWORD` on the trial service, test the README login in a fresh browser session, then fill in the URL and remove the pending notice. The [ZIP readme](private-preview.md) describes the local edition.
+- [x] **Verify the tester login before sharing.** A fresh HTTPS connection confirmed the published URL and credentials from the [project README](../README.md). All visitors can view and edit the shared fictional records. For an invitation-only demo, use a different password and send the link and login details privately.
 
 ## Decision workflow checks
 
@@ -48,4 +52,4 @@ Desktop checks covered the bottom-left User manual link, transcript citations, t
 | Extra travel of $6,000 or $10,000 a year | $46,500 or $50,500 in years 1–5, then $40,500 | 84 or 83 |
 | One car costing $18,000 or $28,000 | $58,500 or $68,500 in year 2, then $40,500 | 85 or 84 |
 
-These checks used the local Python environment. Hosted sign-in, browser navigation, restart behaviour and rollback still need verification on the target service.
+These projection checks used the local Python environment. The complete decision workflow, restart with a saved edit and rollback still need verification on the hosted service.

@@ -13,6 +13,7 @@ import { caseOrigin, needsClientRefresh, route, routeHash, routes } from "./rout
 import { Meetings } from "../features/meetings/Meetings";
 import { MeetingLog } from "../features/meetings/MeetingLog";
 import { api } from "../shared/api";
+import { signedOut } from "../shared/session";
 import { Icon, Modal } from "../shared/ui";
 import { initials, shortDate, today } from "../shared/format";
 import "./styles.css";
@@ -74,6 +75,22 @@ export function App() {
   const notify = useCallback((msg) => {
     setToast(msg);
   }, []);
+  const [signingOut, setSigningOut] = useState(false);
+  async function signOut() {
+    if (signingOut) return;
+    if (guard || (caseFlush.current && !(await caseFlush.current()))) {
+      notify("Save or discard your changes before signing out.");
+      return;
+    }
+    setSigningOut(true);
+    try {
+      await api("/session", "DELETE");
+      signedOut();
+    } catch {
+      notify("Could not sign out. Check your connection and try again.");
+      setSigningOut(false);
+    }
+  }
   async function openGuide(event) {
     if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     if (guard) {
@@ -355,6 +372,9 @@ export function App() {
             <Icon name="calendar" size={15} />
               {["overview","cases","decisions"].includes(loc.page) ? "Today · " + shortDate(today())
               : "As at " + shortDate((loc.page === "file" && activeFile?.as_of) || stamp)}
+            {hosted && <button className="sign-out" onClick={signOut} disabled={signingOut}>
+              {signingOut ? "Signing out…" : "Sign out"}
+            </button>}
           </div>
         </header>
         <div className="page" key={loc.clientId + ":" + loc.caseId}>

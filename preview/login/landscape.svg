@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 960" width="760" height="960" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#95c9b6"/><stop offset=".34" stop-color="#dcebd1"/>
+      <stop offset=".54" stop-color="#fff0ce"/><stop offset="1" stop-color="#f1d498"/>
+    </linearGradient>
+    <linearGradient id="sun" x2="0" y2="1">
+      <stop stop-color="#fffef0"/><stop offset="1" stop-color="#ffedb2"/>
+    </linearGradient>
+    <radialGradient id="glow">
+      <stop stop-color="#fff9cd" stop-opacity=".95"/><stop offset="1" stop-color="#fff1ca" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="far" x2="0.08" y2="1">
+      <stop stop-color="#78ac95"/><stop offset="1" stop-color="#cfdfb6"/>
+    </linearGradient>
+    <linearGradient id="water" x1=".46" x2=".59" y2="1">
+      <stop stop-color="#ffedb5"/><stop offset=".42" stop-color="#b8d6b3"/><stop offset="1" stop-color="#74b7a3"/>
+    </linearGradient>
+    <linearGradient id="field" x1=".26" y1=".86" x2=".8" y2="0">
+      <stop stop-color="#277765"/><stop offset="1" stop-color="#76b491"/>
+    </linearGradient>
+    <linearGradient id="ridge" x1="1" y1="1" x2=".1" y2=".1">
+      <stop stop-color="#2a816c"/><stop offset="1" stop-color="#105349"/>
+    </linearGradient>
+    <linearGradient id="front" x1=".25" y1=".05" x2=".8" y2="1">
+      <stop stop-color="#175d48"/><stop offset="1" stop-color="#07362f"/>
+    </linearGradient>
+    <path id="furrow" d="M-10 696C191 610 252 759 478 699S683 585 823 606"/>
+    <path id="slope" d="M-60 980C164 707 421 899 836 588"/>
+    <g id="furrows" fill="none" stroke-width="1.2">
+      <use href="#furrow"/><use href="#furrow" y="10"/><use href="#furrow" y="20"/>
+      <use href="#furrow" y="30"/><use href="#furrow" y="40"/><use href="#furrow" y="50"/>
+    </g>
+    <g id="slopes" fill="none" stroke-width="1.2">
+      <use href="#slope"/><use href="#slope" y="13"/><use href="#slope" y="26"/>
+      <use href="#slope" y="39"/><use href="#slope" y="52"/><use href="#slope" y="65"/>
+    </g>
+    <filter id="grain" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".71" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h760v960H0z"/>
+  <circle fill="url(#glow)" cx="446" cy="367" r="340"/>
+  <g fill="none" stroke="#ffffe8" opacity=".66" stroke-width="1.35">
+    <circle cx="446" cy="367" r="151"/><circle cx="446" cy="367" r="233"/>
+    <circle cx="446" cy="367" r="337"/>
+  </g>
+  <circle cx="446" cy="367" r="86" fill="url(#sun)"/>
+  <g fill="#fffdeb"><circle cx="259.6" cy="227.2" r="5"/><circle cx="566.8" cy="276.4" r="3.4"/></g>
+  <path fill="#becfaa" d="M0 412Q80 393 191 428C317 470 403 424 489 428S627 367 760 381V625H0Z"/>
+  <path fill="url(#far)" d="M0 341C113 346 161 458 344 467S551 413 760 454V616H0Z"/>
+  <path fill="#76a88f" d="M760 361C643 383 605 459 425 480S219 491 0 550V605H760Z"/>
+  <path fill="url(#water)" d="M0 500Q273 492 511 498T760 500V960H0Z"/>
+  <path fill="#488f7b" d="M0 405C177 417 218 491 415 501C268 503 253 515 328 524L112 564H0Z"/>
+  <path fill="url(#field)" d="M760 408C654 431 600 503 454 513C580 526 584 565 485 588S302 632 419 697L760 709Z"/>
+  <path fill="#87b992" d="M0 495C168 474 222 514 359 530C460 542 440 563 341 575Q211 590 251 651L0 628Z"/>
+  <path fill="#347f6a" d="M0 548C231 514 214 601 349 624S569 725 374 793H0Z"/>
+  <path fill="#266e5e" d="M760 481C658 474 603 582 470 613C400 629 465 670 584 682L760 744Z"/>
+  <path fill="url(#ridge)" d="M0 586C188 551 243 722 476 683S708 547 760 570V960H0Z"/>
+  <g stroke="#9bd3a9" opacity=".34">
+    <use href="#furrows"/><use href="#furrows" y="60"/><use href="#furrows" y="120"/>
+  </g>
+  <path fill="url(#front)" d="M0 756C198 632 356 930 760 596V960H0Z"/>
+  <g stroke="#73b598" opacity=".4">
+    <use href="#slopes"/><use href="#slopes" y="78"/><use href="#slopes" y="156"/>
+    <use href="#slopes" y="234"/><use href="#slopes" y="312"/>
+  </g>
+  <path fill="#0b3e35" d="M0 777C196 705 270 942 610 960H0Z"/>
+  <path fill="#082f29" d="M0 857C105 825 285 950 373 960H0Z"/>
+  <path fill="#000" filter="url(#grain)" opacity=".115" style="mix-blend-mode:soft-light" d="M0 0h760v960H0z"/>
+</svg>

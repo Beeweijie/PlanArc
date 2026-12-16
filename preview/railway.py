@@ -1,13 +1,36 @@
 """Railway entry point for the invited, fictional desktop demo."""
-import base64
+import json
 import os
 import re
 import secrets
+from time import monotonic
 
 import uvicorn
-from fastapi.responses import JSONResponse
+from fastapi.responses import FileResponse, JSONResponse, RedirectResponse, Response
 
 from preview.server import ROOT, prepare_data, preview_app
+
+COOKIE = "__Host-planarc"
+SESSION_SECONDS = 8 * 60 * 60
+PUBLIC_FILES = {"/planarc.svg", "/fonts/dm-sans.ttf", "/login/signin.css",
+                "/login/signin.js", "/login/landscape.svg"}
+
+
+async def valid_login(request, password):
+    if request.headers.get("content-type", "").split(";")[0].strip() != "application/json":
+        return False
+    payload = bytearray()
+    async for part in request.stream():
+        if len(payload) + len(part) > 4096:
+            return False
+        payload.extend(part)
+    try:
+        fields = json.loads(payload)
+    except (ValueError, RecursionError):
+        return False
+    return (isinstance(fields, dict) and fields.get("username") == "demo"
+            and isinstance(fields.get("password"), str) and fields["password"].isascii()
+            and secrets.compare_digest(fields["password"], password))
 
 
 def create_app(root, volume, domain, password):
@@ -18,30 +41,64 @@ def create_app(root, volume, domain, password):
         raise RuntimeError("Set up a Railway public domain for the demo.")
     if len(password) < 16 or not password.isascii() or not password.isprintable():
         raise RuntimeError("Use a long printable ASCII password for PLANARC_DEMO_PASSWORD.")
-    expected = b"Basic " + base64.b64encode(f"demo:{password}".encode("ascii"))
     site = root / "site"
-    if not all((site / name).is_file() for name in ("index.html", "guide.html")):
+    if not all((site / name).is_file() for name in ("index.html", "guide.html", "login/index.html")):
         raise RuntimeError("Missing built demo pages.")
     data = volume / "planarc-demo" / release
     data.mkdir(parents=True, exist_ok=True)
     prepare_data(data, release)
 
-    def guard(request):
+    # The single demo instance keeps only opaque, expiring IDs in memory.
+    # Restarts invalidate all sessions without touching the sample database.
+    sessions = {}
+
+    async def guard(request):
         headers = request.headers
         host = headers.get("host")
-        if (request.method == "GET" and request.url.path == "/health" and
+        path = request.url.path
+        reading = request.method in ("GET", "HEAD")
+        if (request.method == "GET" and path == "/health" and
                 host in (domain, "healthcheck.railway.app")):
             return JSONResponse({"release": release})
         if host != domain or headers.get("x-forwarded-proto") != "https":
             return JSONResponse({"detail": "Use the HTTPS demo URL."}, status_code=403)
-        if not secrets.compare_digest(headers.get("authorization", "").encode(), expected):
-            return JSONResponse({"detail": "Sign in to the shared demo."}, status_code=401,
-                                headers={"WWW-Authenticate": 'Basic realm="PlanArc demo"'})
-        if request.method not in ("GET", "HEAD"):
-            if headers.get("origin") != f"https://{domain}":
-                return JSONResponse({"detail": "Use the demo site."}, status_code=403)
-            if headers.get("x-planarc-release") != release:
-                return JSONResponse({"detail": "A new demo is live. Reload before editing."}, status_code=409)
+        if not reading and headers.get("origin") != f"https://{domain}":
+            return JSONResponse({"detail": "Use the demo site."}, status_code=403)
+        token = request.cookies.get(COOKIE, "")
+        if path == "/api/session" and request.method == "POST":
+            if not await valid_login(request, password):
+                return JSONResponse({"detail": "Incorrect username or password."}, status_code=401)
+            now = monotonic()
+            sessions.pop(token, None)
+            while sessions:
+                oldest = next(iter(sessions))
+                if sessions[oldest] > now and len(sessions) < 2048:
+                    break
+                del sessions[oldest]
+            token = secrets.token_urlsafe(32)
+            sessions[token] = now + SESSION_SECONDS
+            response = Response(status_code=204)
+            response.set_cookie(COOKIE, token, secure=True, httponly=True, samesite="lax",
+                                max_age=SESSION_SECONDS, path="/")
+            return response
+        if path == "/api/session" and request.method == "DELETE":
+            sessions.pop(token, None)
+            response = Response(status_code=204)
+            response.delete_cookie(COOKIE, path="/", secure=True, httponly=True, samesite="lax")
+            return response
+        if reading and path in PUBLIC_FILES:
+            return None
+        signed_in = sessions.get(token, 0) > monotonic()
+        if reading and path in ("/login", "/login/", "/login/index.html"):
+            if signed_in:
+                return RedirectResponse("/#workspace", status_code=303)
+            return FileResponse(site / "login/index.html")
+        if not signed_in:
+            if reading and path in ("/", "/index.html", "/guide.html"):
+                return RedirectResponse("/login", status_code=303)
+            return JSONResponse({"detail": "Sign in to PlanArc."}, status_code=401)
+        if not reading and headers.get("x-planarc-release") != release:
+            return JSONResponse({"detail": "A new demo is live. Reload before editing."}, status_code=409)
 
     return preview_app(site, guard)
 

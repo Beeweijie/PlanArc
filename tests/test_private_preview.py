@@ -33,7 +33,7 @@ class PreviewTests(TestCase):
 
     def test_database_is_disposable_and_cannot_be_reseeded(self):
         self.assertEqual(self.api.get("/guide.html").text, "PlanArc")
-        self.assertEqual(self.api.get("/api/directory/summary").json()["total"], 4)
+        self.assertEqual(self.api.get("/api/directory/summary").json()["total"], 5)
         self.assertEqual(len(self.client()["choices"]), 1)
         with self.assertRaises(RuntimeError):
             create_app(self.data, self.root / "site")
@@ -67,6 +67,35 @@ class PreviewTests(TestCase):
         self.assertEqual(reports[4]["rows"][1]["spending_sources"]["other_funds"], 0)
         fixed = reports[5]["rows"][1]
         self.assertEqual(round(fixed["spending_sources"]["other_funds"] / fixed["spending_price_factor"]), 38500)
+
+    def test_first_home_gift_comparison_and_decision(self):
+        path = "/api/clients/nora-ellis-demo"
+        before = self.api.get(path).json()["client"]
+        self.assertEqual(before["choices"], [])
+        actual, small, large = before["plans"]
+        self.assertEqual([p["root_actual_id"] for p in (small, large)], [actual["id"]] * 2)
+        self.assertEqual(before["cases"][0]["status"], "Awaiting decision")
+        response = self.api.post(path + "/selection?case_id=first-home", json={
+            "plan_id": "gift-30k", "compared_id": "gift-120k", "revision": before["revision"],
+            "rationale": "Help with the deposit and cover 25 years of living costs."})
+        self.assertEqual(response.status_code, 200, response.text[:160])
+        after = self.api.get(path).json()["client"]
+        self.assertEqual(after["plans"], before["plans"])
+        self.assertEqual(after["cases"][0]["status"], "In progress")
+        choice, = after["choices"]
+        self.assertEqual(choice["client_question"], before["meetings"][0]["client_question"])
+        low, high = [choice[key]["planning"]["retirement"] for key in ("result", "compared_result")]
+        for report, amount in [(low, 30000), (high, 120000)]:
+            self.assertEqual([row["goals_today"] for row in report["rows"]], [amount] + [0] * 24)
+            self.assertEqual([row["base_budget_today"] for row in report["rows"]], [48000] * 25)
+        self.assertIsNone(low["first_shortfall_date"])
+        self.assertEqual(low["closing_capital"], 45487.21)
+        self.assertEqual(high["first_shortfall_date"], "2049-12-16")
+        self.assertEqual(high["closing_capital"], 0)
+        # The comparison displays the first gap in file-date dollars.
+        year_23 = high["rows"][22]
+        self.assertEqual(round(year_23["gap"] / year_23["spending_price_factor"]), 657)
+        self.assertEqual(round(low["rows"][22]["super_closing_today"]), 137024)
 
     def select(self, keep=False):
         response = self.api.post(self.path + "/selection?case_id=car", json={

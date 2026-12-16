@@ -5,8 +5,9 @@ from decimal import Decimal
 from fastapi.encoders import jsonable_encoder
 
 from backend.domain.meeting_analysis import SavedInsights, transcript_key
-from backend.domain.models import AdviceCase, Choice, Client, MeetingBasis, Note, SpeechTurn
-from backend.domain.planning_models import SpendingGoal
+from backend.domain.models import AdviceCase, Choice, Client, MeetingBasis, Note, Record, Scenario, SpeechTurn
+from backend.domain.planning_models import PlanningInputs, RetirementInputs, SpendingGoal
+from backend.domain.snapshots import sync_current_position
 from backend.financial_files.service import pin_source
 from backend.planning.reports import evaluate
 from backend.samples.retirement import retirement_outlook_example
@@ -14,7 +15,8 @@ from backend.samples.retirement import retirement_outlook_example
 ADVISER = "Emma Brooks"
 
 
-def review(mid, title, day, question, objective, options, follow_up, goal, start, years):
+def review(mid, title, day, question, objective, options, follow_up, goal, start, years, *,
+           speaker="Jamie", notes="Use the 10 December Actual. Keep the home and bank accounts outside the drawdown model."):
     lines = [
         ("Adviser", "What would you like to compare today?"),
         ("Client", objective),
@@ -23,7 +25,7 @@ def review(mid, title, day, question, objective, options, follow_up, goal, start
         ("Client", options[1][0]),
         ("Adviser", follow_up),
     ]
-    turns = [SpeechTurn(speaker="Jamie" if role == "Client" else "Emma", role=role, text=text)
+    turns = [SpeechTurn(speaker=speaker if role == "Client" else "Emma", role=role, text=text)
              for role, text in lines]
     insights = SavedInsights(
         summary_turns=[2, 4, 5], follow_up_turns=[6], transcript_key=transcript_key(turns),
@@ -33,7 +35,7 @@ def review(mid, title, day, question, objective, options, follow_up, goal, start
     return Note(id=mid, title=title, day=day, client_question=question, retirement_age=65,
                 transcript=turns, transcript_source="Fictional example", insights=insights,
                 analysis_summary=goal + " · " + " ".join(text for text, _ in options),
-                body="Use the 10 December Actual. Keep the home and bank accounts outside the drawdown model.",
+                body=notes,
                 follow_up=follow_up)
 
 
@@ -99,4 +101,56 @@ def jamie():
         occupation="Project coordinator", employment_status="Full-time", client_status="Active",
         next_review_date=date(2027, 6, 10), email="jamie.parker@example.com", preferred_contact_method="Email",
         plans=[actual, low, high, small, large, fixed], meetings=[car, travel], cases=cases, choices=[decision]))
+    return Client.model_validate_json(client.model_dump_json())
+
+
+def nora():
+    """A one-off gift from the same retirement savings, with the decision left open."""
+    day, birth = date(2026, 12, 16), date(1961, 12, 16)
+    meeting = review(
+        "deposit-review", "Helping my daughter buy her first home", day,
+        "How much can I give my daughter and still cover 25 years of living costs?",
+        "I'm retiring at 65. I want to keep spending $48,000 a year, even after helping with the deposit.",
+        [("I'd like to give her $30,000 once in my first year of retirement.", 30000),
+         ("What if I gave her $120,000 instead, in that same year?", 120000)],
+        "Check the first year that savings fall short and review the remaining balance.",
+        "Home deposit gift", 1, 1, speaker="Nora",
+        notes="Keep the home and emergency savings separate. Draw from the ETF first, then Super.")
+    meeting.analysis_summary = "Compare two one-off gifts in year one. Keep annual living costs at $48,000 in today's dollars."
+
+    def record(rid, name, kind, subtype, amount, **details):
+        return Record(id=rid, name=name, kind=kind, subtype=subtype, amount=amount, as_of=day,
+                      source="Fictional retirement review", details=details)
+
+    retirement = RetirementInputs(
+        date_of_birth=birth, retirement_age=65, retirement_date=day, years=25, annual_target=48000,
+        inflation_pct=2.5, net_return_pct=4.5, income_reviewed=True, funding_reviewed=True,
+        pension_status="No payment assumed",
+        funding_accounts=[dict(record_id="etf"), dict(record_id="super", access_date=day)],
+        evidence="Fictional scenario with constant returns. No external income or government payment assumed. "
+                 "Home and emergency savings excluded. Tax and benefit eligibility have not been assessed.")
+    actual = Scenario(
+        id="before-gift", name="Retirement savings", kind="Actual", as_of=day,
+        confirmed_empty_groups=["Income", "Loan"],
+        planning=PlanningInputs(retirement=retirement), records=[
+            record("home", "Family home", "Property", "Owner occupied", 720000),
+            record("reserve", "Emergency savings", "Cash", "Savings account", 20000),
+            record("etf", "Diversified ETF", "Investments", "Exchange-traded fund", 150000,
+                   growth_rate=4.5, return_basis="Total return", distribution_mode="Reinvest"),
+            record("super", "Balanced Super", "Super", "Accumulation", 850000,
+                   growth_rate=4.5, return_tax_basis="Net", fees_in_return=True),
+            record("living", "Living costs", "Expense", "Living costs", 4000),
+        ])
+    small = variant(actual, meeting, 0, "gift-30k", "Gift of $30,000")
+    large = variant(actual, meeting, 1, "gift-120k", "Gift of $120,000")
+    case = AdviceCase(id="first-home", title="First home deposit", adviser=ADVISER,
+                      objective=meeting.client_question, status="Awaiting decision",
+                      created_at=small.created_at, updated_at=large.created_at,
+                      meeting_ids=[meeting.id], file_ids=[actual.id, small.id, large.id])
+    client = Client(id="nora-ellis-demo", name="Nora Ellis", first_name="Nora", last_name="Ellis",
+                    date_of_birth=birth, expected_retirement_age=65, employment_status="Retired",
+                    country_of_residence="Australia", assigned_adviser=ADVISER, client_status="Active",
+                    email="nora.ellis@example.com", internal_notes="Fictional PlanArc walkthrough.",
+                    plans=[actual, small, large], meetings=[meeting], cases=[case])
+    sync_current_position(client)
     return Client.model_validate_json(client.model_dump_json())

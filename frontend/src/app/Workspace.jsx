@@ -16,7 +16,7 @@ export function Workspace({ client, clientCount, go }) {
           <h2>Client directory</h2>
           <p>
             {clientCount ?? "…"} individual client{" "}
-            {clientCount === 1 ? "file" : "files"} in your local workspace.
+            {clientCount === 1 ? "file" : "files"} in {import.meta.env.VITE_DEMO_RELEASE ? "the shared demo" : "your local workspace"}.
           </p>
           <button className="btn primary" onClick={() => go("clients")}>
             View clients

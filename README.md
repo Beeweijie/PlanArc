@@ -7,8 +7,8 @@
   </thead>
   <tbody>
     <tr>
-      <td><h3>URL</h3></td>
-      <td></td>
+      <td><h3>Railway URL</h3></td>
+      <td><h3><a href="https://planarc-production.up.railway.app/">planarc-production.up.railway.app</a></h3></td>
     </tr>
     <tr>
       <td><h3>YouTube</h3></td>
@@ -32,13 +32,72 @@
   </tbody>
 </table>
 
-**Hosted demo pending.** Once the URL is available above, open it in a desktop browser and enter these details when prompted. Everyone shares the same sample records. Use fictional data only.
+Open the URL above in a desktop browser. Enter the demo username and password on the PlanArc sign-in page, then select **Sign in** to open **Workspace**. If you’re already signed in, Workspace opens directly.
+
+Select **View clients** to explore the sample records, or open **User manual** at the bottom left for the [five-minute walkthrough](https://planarc-production.up.railway.app/guide.html#sample). Select **Sign out** at the top right when you finish.
+
+**Use fictional data only.** Everyone using this login can see and edit the same sample records.
 
 The offline guide and local preview require no login.
 
 # PlanArc · Financial Advice Workspace
 
-PlanArc helps a financial adviser work through retirement decisions with individual Australian clients. Start with the client's question and record their financial position on a specific date in an **Actual**. Create separate **Plans** from that snapshot, compare how long each budget can be funded and save the client's decision with both file versions and their reasons.
+PlanArc is a desktop web app for Australian financial advisers. It keeps a client's question, meeting notes, financial records and decision together in one case.
+
+| Feature | What the adviser can do |
+| --- | --- |
+| [Client cases](#1-create-a-case-around-the-clients-question) | Organise meetings and files by question, assign an adviser and track open follow-ups. |
+| [Financial snapshots](#2-check-the-starting-figures) | Review assets, debts, cash flow and Super on a specific date. Reuse the same starting figures across Plans. |
+| [Meeting analysis](#3-turn-meeting-notes-into-two-plans) | Check a suggested change against the speaker's own words before creating a Plan. |
+| [Plan comparison](#4-find-the-year-the-money-runs-short) | See which inputs changed, compare balances and jump to the first spending shortfall. |
+| [Decision history](#5-record-the-decision-and-show-the-client) | Save the client's reason, reopen both file versions and show a client summary. |
+
+## Walkthrough · A first home deposit
+
+> How much can I give my daughter and still cover 25 years of living costs?
+
+Nora Ellis is a fictional client retiring at 65. She wants to spend A$48,000 a year and help her daughter buy a first home. **Only the size of the one-off gift changes** between the two Plans.
+
+| What changes for Nora? | A$30,000 gift | A$120,000 gift |
+| --- | ---: | ---: |
+| Year 1 budget, including the gift | A$78,000 | A$168,000 |
+| Annual budget from year 2 | A$48,000 | A$48,000 |
+| First spending shortfall | None in 25 years | A$657 at age 88 |
+| Retirement funds left after 25 years | **A$45,487** | **A$0** |
+
+These illustrative projections use 16 December 2026 prices, a constant 4.5% annual net return and 2.5% inflation. They assume no other income or government payments. Figures are rounded to the nearest dollar.
+
+### 1. Create a case around the client's question
+
+Select **New case**, enter Nora's question and attach the meeting and her existing financial file. The overview shows her current position and the follow-up from the meeting.
+
+![Creating Nora's First home deposit case and attaching the meeting and financial file](docs/demos/case.gif)
+
+### 2. Check the starting figures
+
+An **Actual** captures the client's finances on a specific date. Switch from **Table** to **Chart** to see the asset mix, then choose **Annual** to check living costs. Nora draws from her A$150,000 ETF first, then from A$850,000 in superannuation. Her home and emergency savings stay outside the projection.
+
+![Switching the asset breakdown to a chart and checking that monthly costs of A$4,000 equal A$48,000 a year](docs/demos/actual.gif)
+
+### 3. Turn meeting notes into two Plans
+
+Select **Turn 4** to check Nora's exact words in the transcript. Back in **Analysis**, choose **Review plans**, select both suggestions and confirm their names. Each **Plan** starts from the same Actual, which stays unchanged.
+
+![Following a transcript reference, reviewing both gift amounts and saving two independent Plans](docs/demos/meeting.gif)
+
+### 4. Find the year the money runs short
+
+In **Compare**, hover over **Super in retirement** to read both balances. Jump to year 23, when Nora turns 88. The larger gift leaves her A$657 short of that year's budget. The smaller gift leaves A$137,024 in Super at the same point.
+
+![Comparing the solid green and dashed blue Super balances at age 88 and at the end of year 25](docs/demos/compare.gif)
+
+### 5. Record the decision and show the client
+
+Nora chooses the smaller gift. Select **Record decision** on that Plan, enter her reason and confirm. **View client summary** brings back her question, both budgets and the projected shortfalls. The case stays open for follow-up.
+
+![Saving Nora's decision and opening the client summary with both saved file versions](docs/demos/decision.gif)
+
+**Try it yourself.** Start the [interactive preview from source](#interactive-preview), then open [Nora's meeting](http://127.0.0.1:5181/#meetings/nora-ellis-demo/deposit-review/analysis?case=first-home) or [compare the two Plans](http://127.0.0.1:5181/#compare/nora-ellis-demo/gift-30k/gift-120k?case=first-home). The case and both Plans are ready. The decision is yours to record.
 
 ## Try v0.1.0
 

@@ -338,6 +338,16 @@ main {
   gap: 7px;
   font-size: 12px;
 }
+.sign-out {
+  padding: 7px 12px;
+  margin-left: 12px;
+  white-space: nowrap;
+  color: var(--green);
+  border: 1px solid #cfdbd1;
+  border-radius: 7px;
+  font-weight: 610;
+}
+.sign-out:hover { background: #eff5ee; }
 .page {
   max-width: 1570px;
   margin: 0 auto;

@@ -32,14 +32,25 @@ def check(root):
         app = create_app(root, Path(volume), host, password)
         with TestClient(app, base_url="https://" + host, headers={"X-Forwarded-Proto": "https"}) as api:
             assert api.get(deploy["healthcheckPath"]).json() == {"release": release}
-            assert api.get("/guide.html").status_code == 401
-            api.auth = ("demo", password)
-            assert api.get("/api/directory/summary").json()["total"] == 4
+            login = api.get("/")
+            assert login.url.path == "/login" and "Sign in" in login.text
+            assert "www-authenticate" not in login.headers
+            for path in ("/login/signin.css", "/login/signin.js", "/login/landscape.svg",
+                         "/planarc.svg", "/fonts/dm-sans.ttf"):
+                assert api.get(path).status_code == 200
+            assert api.get("/guide.html").url.path == "/login"
+            assert api.get("/api/directory/summary").status_code == 401
+            api.headers["Origin"] = "https://" + host
+            assert api.post("/api/session", json={"username": "demo", "password": password}).status_code == 204
+            assert api.get("/api/directory/summary").json()["total"] == 5
+            assert api.get("/api/clients/nora-ellis-demo").json()["client"]["cases"][0]["id"] == "first-home"
             assert api.get("/api/examples/retirement-review.wav").status_code == 200
             for path in ("/", "/guide.html"):
                 assert api.get(path).status_code == 200
             scripts = [path.read_text(encoding="utf-8") for path in (root / "site/assets").glob("*.js")]
             assert any("X-PlanArc-Release" in script and release in script for script in scripts)
+            assert api.delete("/api/session").status_code == 204
+            assert api.get("/api/directory/summary").status_code == 401
     print(f"Verified Railway demo for release {release}.")
 
 

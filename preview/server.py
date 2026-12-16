@@ -18,7 +18,7 @@ def create_app(data, site):
         raise RuntimeError("Preview requires a new, empty temporary data directory.")
     prepare_data(data)
 
-    def local_only(request):
+    async def local_only(request):
         writing = request.method not in ("GET", "HEAD")
         if (request.headers.get("host") != ADDRESS or
                 (writing and request.headers.get("origin") != f"http://{ADDRESS}")):
@@ -41,13 +41,16 @@ def prepare_data(data, release_id=None):
         raise RuntimeError("Refusing to open unrelated preview data.")
 
     from backend.bootstrap import initialise
-    from preview.seed import jamie
+    from preview.seed import jamie, nora
 
     initialise()
     sample = jamie()
+    walkthrough = nora()
     with database.transaction(write=True) as db:
         db.execute("UPDATE clients SET doc=? WHERE id=?", (sample.model_dump_json(), sample.id))
         db.execute("UPDATE client_directory SET favourite=1 WHERE id=?", (sample.id,))
+        db.execute("INSERT INTO clients(id,rev,doc) VALUES(?,?,?)",
+                   (walkthrough.id, walkthrough.revision, walkthrough.model_dump_json()))
         if release_id:
             db.execute("CREATE TABLE demo_release (id TEXT PRIMARY KEY)")
             db.execute("INSERT INTO demo_release VALUES (?)", (release_id,))
@@ -61,14 +64,14 @@ def preview_app(site, guard):
 
     @app.middleware("http")
     async def protect_preview(request: Request, call_next):
-        response = guard(request)
+        response = await guard(request)
         if response is None:
             response = await call_next(request)
         response.headers["Cache-Control"] = "no-store"
         response.headers["Permissions-Policy"] = "microphone=(), camera=()"
         response.headers["Content-Security-Policy"] = (
             "default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; "
-            "frame-ancestors 'none'; object-src 'none'; base-uri 'none'")
+            "frame-ancestors 'none'; object-src 'none'; base-uri 'none'; form-action 'self'")
         return response
 
     @app.post("/api/clients/{cid}/audio")

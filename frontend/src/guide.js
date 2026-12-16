@@ -1,6 +1,9 @@
+import { watchSignOut } from "./shared/session";
+
 const get = id => document.getElementById(id);
 
 if (import.meta.env.VITE_DEMO_RELEASE) {
+  watchSignOut();
   document.querySelectorAll("[data-release]").forEach(label => {
     label.textContent = import.meta.env.VITE_DEMO_TAG;
   });

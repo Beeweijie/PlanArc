@@ -35,6 +35,10 @@ def build_preview(destination, *, env=None, hosted=False):
             "preview/__init__.py", "preview/server.py", "preview/seed.py", "requirements.txt"))
         if hosted:
             sources.append(ROOT / "preview/railway.py")
+            for name in ("index.html", "signin.css", "signin.js", "landscape.svg"):
+                target = destination / "site/login" / name
+                target.parent.mkdir(exist_ok=True, parents=True)
+                shutil.copyfile(ROOT / "preview/login" / name, target)
             for path in sources:
                 dest = destination / path.relative_to(ROOT)
                 dest.parent.mkdir(exist_ok=True, parents=True)

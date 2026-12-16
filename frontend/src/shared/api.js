@@ -1,3 +1,5 @@
+import { signedOut } from "./session.js";
+
 export async function api(path, method = "GET", body) {
   const raw = body instanceof File;
   const audioTypes = {
@@ -25,6 +27,11 @@ export async function api(path, method = "GET", body) {
     },
     body: body ? (raw ? body : JSON.stringify(body)) : undefined,
   });
+  if (response.status === 204) return;
+  if (import.meta.env?.VITE_DEMO_RELEASE && response.status === 401) {
+    signedOut();
+    throw Error("Sign in to PlanArc to continue.");
+  }
   let data;
   try {
     data = await response.json();
